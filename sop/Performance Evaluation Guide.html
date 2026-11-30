@@ -533,7 +533,7 @@ body {
           <tr><td class="td-label">Q1 (Jan to Mar)</td><td>April 1 to 15</td></tr>
           <tr><td class="td-label">Q2 (Apr to Jun)</td><td>July 1 to 15</td></tr>
           <tr><td class="td-label">Q3 (Jul to Sep)</td><td>October 1 to 15</td></tr>
-          <tr><td class="td-label">Q4 (Oct to Dec)</td><td>January 1 to 15</td></tr>
+          <tr><td class="td-label">Q4 (Oct to Dec)</td><td>November 30 to December 14</td></tr>
         </tbody>
       </table>
     </div>
@@ -694,6 +694,16 @@ body {
           <li><strong>Your own folder</strong>: 3C (Upward Feedback) received from each team member — named <em>3C — [Giver Name] — [Your Name] — Q[#] [Year]</em>.</li>
         </ul>
         <p>Then notify the Director of Staff and Operations that the cycle is complete.</p>
+
+        <div class="callout" style="margin:.6rem 0;">
+          <div class="callout-title">📁 Team Member — Your responsibility</div>
+          Once your manager shares the completed evaluation (Template 3B) with you, <strong>you are responsible for uploading it to your own individual folder</strong> in the shared Drive <em>(/Evaluations/[Your Name]/[Quarter]/)</em>. Your manager shares it with you — you upload it. Do not wait for anyone else to do this.
+        </div>
+
+        <div class="callout yellow" style="margin:.6rem 0;">
+          <div class="callout-title">🔔 Drive access</div>
+          Access to your individual folder arrives as a <strong>Drive notification</strong>. If you have trouble accessing your folder or never received the notification, contact <a class="doc-link" href="https://velezreyesmasgrupo.slack.com/team/U065QTP1LBE" target="_blank" rel="noopener">Cristina on Slack</a> for support.
+        </div>
 
         <table class="data-table" style="margin:.75rem 0;">
           <thead>
@@ -926,7 +936,7 @@ body {
       <div class="cg-header" onclick="toggleGroup('cg-after')">
         <span class="cg-pill green">After</span>
         <span class="cg-title">After the meeting (within 2 business days)</span>
-        <span class="cg-count" id="count-after">0 / 5</span>
+        <span class="cg-count" id="count-after">0 / 6</span>
         <span class="cg-chevron">▾</span>
       </div>
       <div class="cg-body">
@@ -949,6 +959,10 @@ body {
         <div class="check-item" onclick="toggleCheck(this,'after')">
           <div class="check-box"></div>
           <span class="check-text">Both parties have a copy of the agreed 3 next-quarter priorities and know they are the reference for the next cycle</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this,'after')">
+          <div class="check-box"></div>
+          <span class="check-text"><strong>Team Member:</strong> Received Template 3B (Manager Feedback) from my manager and uploaded it to my own individual folder in the shared Drive <em>(/Evaluations/[My Name]/[Quarter]/)</em> — this is my responsibility, not my manager's</span>
         </div>
         <button class="reset-btn" onclick="resetGroup('cg-after','after')">Reset</button>
       </div>
@@ -1227,7 +1241,7 @@ function toggleStep(id) {
 }
 
 /* ── Checklist · localStorage persistence ── */
-const totals = { before: 6, mgr: 6, during: 5, after: 4 };
+const totals = { before: 6, mgr: 5, during: 6, after: 6 };
 const LS_KEY = 'vrplus_perfeval_checklist';
 
 function saveState() {
