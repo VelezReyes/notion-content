@@ -102,7 +102,7 @@
 
   #canvas{
     position:relative;
-    width:1790px;
+    width:2000px;
     height:780px;
     user-select:none;
   }
@@ -195,7 +195,7 @@
   <div id="viewport">
     <div id="stage">
       <div id="canvas">
-        <svg class="links" id="linksSvg" width="1790" height="780"></svg>
+        <svg class="links" id="linksSvg" width="2000" height="780"></svg>
 
         <div class="title-pill">2026 ver+ team</div>
 
@@ -232,9 +232,10 @@ const nodes = {
   /* Row 2 — Directors / Leads */
   melDirector:  {x:890, y:450, w:160, h:50, cat:'purple', role:'MEL Director', name:'J. Guillermo'},
   techLead:     {x:1070,y:450, w:140, h:50, cat:'gray',   role:'Tech Lead', name:'Soraya'},
-  opsStaff:     {x:1240,y:444, w:180, h:62, cat:'gray',   role:'Ops & Staff Director', name:'Cris'},
-  cfo:          {x:1450,y:450, w:140, h:50, cat:'gray',   role:'Finance Director', name:'Oswaldo'},
-  attorney:     {x:1610,y:450, w:140, h:50, cat:'gray',   role:'Attorney', name:'Alejandro'},
+  opsLead:      {x:1240,y:450, w:180, h:50, cat:'purple', role:'Operations Lead', name:'Lara'},
+  opsStaff:     {x:1450,y:444, w:180, h:62, cat:'gray',   role:'Director of People and Staff', name:'Cris'},
+  cfo:          {x:1660,y:450, w:140, h:50, cat:'gray',   role:'Finance Director', name:'Oswaldo'},
+  attorney:     {x:1820,y:450, w:140, h:50, cat:'gray',   role:'Attorney', name:'Alejandro'},
 
   /* Row 3 — Managers / Engineer */
   chocoPM:         {x:320, y:570, w:170, h:55, cat:'purple', role:'Project Manager for Chocó', name:'Luisa Fernanda'},
@@ -314,7 +315,7 @@ dropTo('dCeo','dManager');
 line(elbowV(anchor('advisor','bottom'), anchor('ceo','top',0.05)), 'solid');
 line(elbowV(anchor('board','bottom'), anchor('ceo','top',0.25)), 'solid');
 
-['democracyVP','educationVP','melDirector','techLead','opsStaff']
+['democracyVP','educationVP','opsLead','melDirector','techLead']
   .forEach(id => dropTo('ceo', id));
 
 dropTo('educationVP','educationManager');
@@ -330,8 +331,14 @@ dropTo('educationManager','educationCoordinator');
 line(elbowV(anchor('educationVP','bottom',1), anchor('ecdManager','top')), 'solid');
 dropTo('melDirector','melPortfolio');
 dropTo('techLead','engineer');
-line(elbowV(anchor('opsStaff','bottom'), anchor('designer','top',0.3)), 'solid');
-line(elbowV(anchor('opsStaff','bottom',0.85), anchor('commsAssociate','top')), 'solid');
+// Miguel and Dharla report to Lara (Operations Lead); nothing hangs from Cris.
+{
+  const p = anchor('opsLead','bottom'), BUS_Y = 595;
+  const xs = ['designer','commsAssociate'].map(id => anchor(id,'top').x).concat([p.x]);
+  line(`M ${p.x} ${p.y} V ${BUS_Y}`, 'solid');
+  line(`M ${Math.min(...xs)} ${BUS_Y} H ${Math.max(...xs)}`, 'solid');
+  ['designer','commsAssociate'].forEach(id => { const c = anchor(id,'top'); line(`M ${c.x} ${BUS_Y} V ${c.y}`, 'solid'); });
+}
 
 // Oswaldo (Finance Director) and Alejandro (Attorney) both report solidly
 // to Laura — right angles only. One short stub drops from the bar's real
@@ -343,6 +350,7 @@ line(elbowV(anchor('opsStaff','bottom',0.85), anchor('commsAssociate','top')), '
   const edge = anchor('ceo','bottom',1); // (1350, 282) — the bar's real corner
   line(`M ${edge.x} ${edge.y} V ${BEND_Y}`, 'solid'); // stub down from the bar
   line(`M ${edge.x} ${BEND_Y} H ${anchor('attorney','top').x}`, 'solid'); // shared trunk
+  line(`M ${anchor('opsStaff','top').x} ${BEND_Y} V ${anchor('opsStaff','top').y}`, 'solid'); // drop to Cris
   line(`M ${anchor('cfo','top').x} ${BEND_Y} V ${anchor('cfo','top').y}`, 'solid'); // drop to Oswaldo
   line(`M ${anchor('attorney','top').x} ${BEND_Y} V ${anchor('attorney','top').y}`, 'solid'); // drop to Alejandro
 }
@@ -356,14 +364,13 @@ line(straight(anchor('ceo','top',0.5), anchor('vereCeo','bottom',0.75)), 'dashed
 // dotted trunk at the same height that turns left into Raquel's box, bus
 // style, instead of four separate lines landing at four different spots.
 {
-  const TRUNK_Y = 130; // within Raquel's left edge (frac 0.5)
-  line(`M ${anchor('attorney','top').x} ${anchor('attorney','top').y} V ${TRUNK_Y}`, 'dotted');
-  line(`M ${anchor('cfo','top').x} ${anchor('cfo','top').y} V ${TRUNK_Y}`, 'dotted');
-  const cris = anchor('opsStaff','right',0.3);
-  line(`M ${cris.x} ${cris.y} V ${TRUNK_Y}`, 'dotted');
+  const TRUNK_Y = 130;
+  const detourX = nodes.ceo.x + nodes.ceo.w + 40; // clear of the bar's corner stub
+  const riser = id => anchor(id,'top',0.8);
+  ['attorney','cfo','opsStaff'].forEach(id => { const r = riser(id); line(`M ${r.x} ${r.y} V ${TRUNK_Y}`, 'dotted'); });
   const soraya = anchor('techLead','top');
-  line(`M ${soraya.x} ${soraya.y} V 400 H 1360 V ${TRUNK_Y}`, 'dotted');
-  line(`M ${anchor('vereCeo','left',0.5).x} ${TRUNK_Y} H ${anchor('attorney','top').x}`, 'dotted');
+  line(`M ${soraya.x} ${soraya.y} V 400 H ${detourX} V ${TRUNK_Y}`, 'dotted');
+  line(`M ${anchor('vereCeo','left',0.5).x} ${TRUNK_Y} H ${riser('attorney').x}`, 'dotted');
 }
 
 // dotted governance (D+)
@@ -373,7 +380,7 @@ line(elbowH(anchor('dCeo','right'), anchor('ceo','left',0.06)), 'dotted');
 // ---------- pan & zoom ----------
 const viewport = document.getElementById('viewport');
 const stage = document.getElementById('stage');
-const CANVAS_W = 1790, CANVAS_H = 780;
+const CANVAS_W = 2000, CANVAS_H = 780;
 let scale = 1, tx = 0, ty = 0;
 
 function apply(){ stage.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`; }
