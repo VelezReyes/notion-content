@@ -130,29 +130,41 @@ body.light .align-obj-card{background:#EAEAE4}
 #mode-btn{position:fixed;top:14px;right:20px;font-size:11px;font-weight:800;padding:6px 13px;border-radius:20px;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-family:'Montserrat',sans-serif;letter-spacing:.04em;z-index:999;transition:all .2s}
 body.light #mode-btn{background:rgba(0,0,0,.07);border-color:rgba(0,0,0,.15);color:rgba(0,0,0,.6)}
 
-/* ── SANDBOX TREE ── */
+/* ── SANDBOX BOARD ── */
 .map-hint{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:12px}
-.sandbox-vp{width:100%;height:calc(100vh - 200px);min-height:420px;overflow:hidden;position:relative;border:1px solid var(--border);border-radius:12px;background:var(--card);cursor:grab;touch-action:none}
+.sandbox-vp{width:100%;height:calc(100vh - 200px);min-height:440px;overflow:hidden;position:relative;border:1px solid var(--border);border-radius:12px;background:var(--card);cursor:grab;touch-action:none}
 .sandbox-vp.dragging{cursor:grabbing}
-.sandbox-canvas{position:absolute;top:28px;left:28px;transform-origin:top left;user-select:none;padding-bottom:40px}
-.tn{position:relative;padding-left:20px}
-.tn-row{display:inline-flex;align-items:flex-start;gap:8px;padding:6px 12px;border-radius:8px;cursor:pointer;transition:background .12s;white-space:nowrap;max-width:520px}
-.tn-row:hover{background:rgba(255,255,255,.07)}
-body.light .tn-row:hover{background:rgba(0,0,0,.05)}
-.tn-children{padding-left:22px;margin-top:2px;border-left:1px solid var(--border2)}
-.tn-children.hidden{display:none}
-.tn::before{content:'';position:absolute;left:0;top:17px;width:14px;height:1px;background:var(--border2)}
-.tn-goal .tn-row{background:transparent;border:2px solid;border-radius:10px;padding:8px 16px;margin-bottom:4px}
-.tn-code{font-size:9.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;margin-top:2px}
-.tn-label{font-size:13px;font-weight:700;line-height:1.3}
-.tn-obj .tn-label{font-size:12.5px}
-.tn-team .tn-label{font-size:12px;font-weight:800}
-.tn-kr .tn-row{padding:4px 10px;cursor:default;max-width:600px}
-.tn-kr .tn-row:hover{background:transparent}
-.tn-kr .tn-label{font-size:11.5px;font-weight:600;color:var(--muted);white-space:normal;line-height:1.4}
-.tn-kr .tn-code{color:var(--muted2)}
-.tn-toggle{font-size:9px;color:var(--muted2);flex-shrink:0;width:12px;text-align:center;transition:transform .15s;margin-top:4px}
-.tn-open > .tn-row > .tn-toggle{transform:rotate(90deg)}
+.sandbox-canvas{position:absolute;top:28px;left:28px;transform-origin:top left;user-select:none}
+/* goals row */
+.goals-row{display:flex;gap:18px;align-items:flex-start;padding:4px 2px 40px}
+.goal-col{flex:0 0 300px;min-width:260px}
+.goal-hdr{padding:10px 16px;border:2px solid;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;margin-bottom:8px;transition:background .12s}
+.goal-hdr:hover{filter:brightness(1.1)}
+.goal-code{font-size:11px;font-weight:900;letter-spacing:.05em;flex-shrink:0}
+.goal-label{font-size:13px;font-weight:800;line-height:1.3}
+.goal-toggle{font-size:9px;color:var(--muted2);flex-shrink:0;margin-left:auto;transition:transform .15s}
+.goal-col.open .goal-toggle{transform:rotate(90deg)}
+/* objectives */
+.goal-objs{display:flex;flex-direction:column;gap:6px;padding-left:4px}
+.goal-objs.hidden{display:none}
+.obj-block{border-left:2px solid var(--border);padding-left:10px}
+.obj-hdr{padding:6px 10px 6px 8px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .12s}
+.obj-hdr:hover{background:rgba(255,255,255,.06)}
+body.light .obj-hdr:hover{background:rgba(0,0,0,.04)}
+.obj-code{font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;flex-shrink:0}
+.obj-label{font-size:11.5px;font-weight:700;line-height:1.3;white-space:normal;max-width:240px}
+.obj-toggle{font-size:8px;color:var(--muted2);flex-shrink:0;margin-left:auto;transition:transform .15s}
+.obj-block.open .obj-toggle{transform:rotate(90deg)}
+/* teams row */
+.obj-teams{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 6px 8px}
+.obj-teams.hidden{display:none}
+.team-card{flex:0 0 auto;min-width:140px;max-width:210px;background:var(--card2);border-radius:8px;padding:8px 10px;border:1px solid var(--border)}
+.team-card-hdr{font-size:9px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.kr-row{padding:3px 0;display:flex;flex-direction:column;gap:1px}
+.kr-row+.kr-row{border-top:1px solid var(--border2);padding-top:4px;margin-top:2px}
+.kr-code{font-size:9px;font-weight:900;color:var(--muted2);letter-spacing:.04em}
+.kr-txt{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.4;white-space:normal}
+/* zoom controls */
 .sandbox-controls{position:absolute;bottom:14px;right:14px;display:flex;gap:6px;z-index:10;align-items:center}
 .sandbox-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:16px;font-weight:700;width:30px;height:30px;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:monospace;transition:background .1s}
 .sandbox-btn:hover{background:var(--border)}
@@ -917,66 +929,57 @@ function toggleMode() {
 }
 
 /* ── CONCEPT MAP ── */
-/* ── SANDBOX TREE DATA ── */
-const GOALS = [
+/* ── BOARD DATA ── */
+var GOALS = [
   { id:'g1', code:'G1', label:'Move the Needles', color:'#27CF77',
     objs:[
-      { id:'o1_1', code:'1.1', label:'Learning through tech-driven education innovation',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      { code:'1.1', label:'Learning through tech-driven education innovation', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E1.1.1', txt:'250K children reached via tech-driven programs'},
             {code:'E1.1.2', txt:'1,250 youth on a path to higher income'}
           ]},
-          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+          { name:'KM', color:'#22C4CF', krs:[
             {code:'KM1.5.1', txt:'Design baseline protocol for 2 programs'},
             {code:'KM1.5.2', txt:'Conduct baselines in 2 programs'},
             {code:'KM1.5.3', txt:'Learning assessment tools in 3 programs'}
           ]}
-        ]
-      },
-      { id:'o1_2', code:'1.2', label:'Public services designed with and for citizens',
-        teams:[
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+      ]},
+      { code:'1.2', label:'Public services designed with and for citizens', teams:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI1.2.1', txt:'Reach 5M people with redesigned public services'}
           ]}
-        ]
-      },
-      { id:'o1_3', code:'1.3', label:'Democracy is evidence-based and representative',
-        teams:[
-          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+      ]},
+      { code:'1.3', label:'Democracy is evidence-based and representative', teams:[
+          { name:'Democracia+', color:'#A62BFF', krs:[
             {code:'D1.1', txt:'Index co-signed in 2 countries'},
             {code:'D1.2', txt:'Demand-side pilots in 2 cities'},
             {code:'D1.3', txt:'Visual Case for Democracy published'}
           ]},
-          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+          { name:'KM', color:'#22C4CF', krs:[
             {code:'KM1.3.1', txt:'Design BPI Q1'},
             {code:'KM1.3.2', txt:'Launch BPI in 2 countries Q3'}
           ]}
-        ]
-      },
-      { id:'o1_4', code:'1.4', label:'Chocó and Peru as models for systemic change',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      ]},
+      { code:'1.4', label:'Chocó and Peru as models for systemic change', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E1.4.1', txt:'10K people benefited in Chocó programs'}
           ]}
-        ]
-      }
+      ]}
     ]
   },
   { id:'g2', code:'G2', label:'Build the Machine', color:'#3B82F6',
     objs:[
-      { id:'o2_1', code:'2.1', label:'Strong, diversified financial base',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      { code:'2.1', label:'Strong, diversified financial base', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E2.1.1', txt:'$6M total Education portfolio secured'},
             {code:'E2.1.2', txt:'$5M in innovation funding confirmed'},
             {code:'E2.1.3', txt:'$12M Chocó pipeline confirmed'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI2.1.1', txt:'$2.5M AI-Native pipeline confirmed'},
             {code:'PLI2.1.2', txt:'$2.5M from 3+ new projects'}
           ]},
-          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+          { name:'People & Ops', color:'#F59E0B', krs:[
             {code:'OP2.1.1', txt:'Budget execution dashboard live Q1'},
             {code:'OP2.1.2', txt:'Monthly budget report to leadership'},
             {code:'OP2.2.1', txt:'OPEX vs budget tracked monthly'},
@@ -984,115 +987,99 @@ const GOALS = [
             {code:'OP2.2.3', txt:'Travel spend report live'},
             {code:'OP2.2.4', txt:'Deel cards issue resolved'}
           ]},
-          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+          { name:'Democracia+', color:'#A62BFF', krs:[
             {code:'D3.1', txt:'D+ full envelope delivered'}
           ]}
-        ]
-      },
-      { id:'o2_2', code:'2.2', label:'Disciplined innovation pipeline',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      ]},
+      { code:'2.2', label:'Disciplined innovation pipeline', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E2.2.1', txt:'5 Education projects through Create gate'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI2.2.1', txt:'2 PL&I projects through Create gate'}
           ]},
-          { name:'Tech', tc:'T', color:'#22C4CF', krs:[
+          { name:'Tech', color:'#22C4CF', krs:[
             {code:'T2.2.1', txt:'Product operating model defined'},
             {code:'T2.2.2', txt:'80% tech initiatives gate-ready'},
             {code:'T2.2.3', txt:'2 experiments advanced to Create'}
           ]}
-        ]
-      },
-      { id:'o2_3', code:'2.3', label:'Scale what works in Latin America',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      ]},
+      { code:'2.3', label:'Scale what works in Latin America', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E2.3.1', txt:'2 Education projects at LatAm Scale'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI2.3.1', txt:'1 PL&I project at LatAm Scale'}
           ]}
-        ]
-      }
+      ]}
     ]
   },
   { id:'g3', code:'G3', label:'Love Our Partners', color:'#A62BFF',
     objs:[
-      { id:'o3_1', code:'3.1', label:'Partners are transformed, not just served',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      { code:'3.1', label:'Partners are transformed, not just served', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E3.1.1', txt:'NPS 80+ for Education partners'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI3.1.1', txt:'NPS 80+ for PL&I partners'}
           ]},
-          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+          { name:'Democracia+', color:'#A62BFF', krs:[
             {code:'D2.1', txt:'NPS 80+ from D+ partners'}
           ]},
-          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+          { name:'KM', color:'#22C4CF', krs:[
             {code:'KM3.1.1', txt:'Design year-end partner survey Q3'},
             {code:'KM3.1.2', txt:'Field + report partner survey Q4'}
           ]}
-        ]
-      },
-      { id:'o3_2', code:'3.2', label:'We generate real additionality',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      ]},
+      { code:'3.2', label:'We generate real additionality', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E3.2.1', txt:'60% additionality confirmed in Education'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI3.2.1', txt:'60% additionality confirmed in PL&I'}
           ]},
-          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+          { name:'Democracia+', color:'#A62BFF', krs:[
             {code:'D2.2', txt:'6/8 D+ partners report additionality'}
           ]}
-        ]
-      },
-      { id:'o3_3', code:'3.3', label:'Scaled models remain partner-centered',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      ]},
+      { code:'3.3', label:'Scaled models remain partner-centered', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E3.3.1', txt:'2 Education scaled programs with high NPS'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI3.3.1', txt:'1 PL&I scaled program with high NPS'}
           ]}
-        ]
-      },
-      { id:'o3_4', code:'3.4', label:'Peru is a proof-of-concept market',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      ]},
+      { code:'3.4', label:'Peru is a proof-of-concept market', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E3.4.1', txt:'2 Education programs live in Peru'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI3.4.1', txt:'2 PL&I programs live in Peru (Code for Peru + CDPI)'}
           ]}
-        ]
-      }
+      ]}
     ]
   },
   { id:'g4', code:'G4', label:'Run Well', color:'#F59E0B',
     objs:[
-      { id:'o4_1', code:'4.1', label:'Every team knows its impact',
-        teams:[
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+      { code:'4.1', label:'Every team knows its impact', teams:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E4.1.1', txt:'100% Education portfolio OKR-aligned'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI4.1.1', txt:'100% PL&I portfolio OKR-aligned'}
           ]},
-          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+          { name:'KM', color:'#22C4CF', krs:[
             {code:'KM4.1.1', txt:'Design OKR impact dashboard Q1'},
             {code:'KM4.1.2', txt:'Launch + maintain dashboard Q2'},
             {code:'KM4.1.3', txt:'Report to principals Q4'}
           ]},
-          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+          { name:'Democracia+', color:'#A62BFF', krs:[
             {code:'D3.2', txt:'8/8 D+ partners OKR-aligned'}
           ]}
-        ]
-      },
-      { id:'o4_2', code:'4.2', label:'Operations are fast and reliable',
-        teams:[
-          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+      ]},
+      { code:'4.2', label:'Operations are fast and reliable', teams:[
+          { name:'People & Ops', color:'#F59E0B', krs:[
             {code:'OP4.2.1', txt:'SLA catalog published Q1'},
             {code:'OP4.2.2', txt:'P&O SLAs met 90%+ each quarter'},
             {code:'OP4.2.3', txt:'DD cycle ≤6 days'},
@@ -1100,11 +1087,9 @@ const GOALS = [
             {code:'OP4.2.5', txt:'Hotels/tickets SLA met'},
             {code:'OP4.2.6', txt:'MEL SLAs added Q2'}
           ]}
-        ]
-      },
-      { id:'o4_3', code:'4.3', label:'AI multiplies our capacity',
-        teams:[
-          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+      ]},
+      { code:'4.3', label:'AI multiplies our capacity', teams:[
+          { name:'People & Ops', color:'#F59E0B', krs:[
             {code:'OP4.3.1', txt:'AI DD pre-check tool live'},
             {code:'OP4.3.2', txt:'DD dashboard live'},
             {code:'OP4.3.3', txt:'Budget AI tool live'},
@@ -1112,24 +1097,22 @@ const GOALS = [
             {code:'OP4.3.5', txt:'Travel spend AI report live'},
             {code:'OP4.3.6', txt:'Travel booking AI live'}
           ]},
-          { name:'Tech', tc:'T', color:'#22C4CF', krs:[
+          { name:'Tech', color:'#22C4CF', krs:[
             {code:'T4.3.1', txt:'Evidence-based product decisions framework'},
             {code:'T4.3.2', txt:'AI improvements sustained Q4'}
           ]},
-          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+          { name:'Democracia+', color:'#A62BFF', krs:[
             {code:'D3.3', txt:'AI practices documented + time saved tracked'}
           ]},
-          { name:'Education', tc:'E', color:'#27CF77', krs:[
+          { name:'Education', color:'#27CF77', krs:[
             {code:'E4.3.1', txt:'2 AI practices adopted in Education'}
           ]},
-          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+          { name:'PL&I', color:'#6366F1', krs:[
             {code:'PLI4.3.1', txt:'Contributes to 2 AI practice adoptions'}
           ]}
-        ]
-      },
-      { id:'o4_4', code:'4.4', label:'Our brand opens doors',
-        teams:[
-          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+      ]},
+      { code:'4.4', label:'Our brand opens doors', teams:[
+          { name:'People & Ops', color:'#F59E0B', krs:[
             {code:'OP4.4.1', txt:'New ver+ website live Q2'},
             {code:'OP4.4.2', txt:"Principals' view for D+M live Q3"},
             {code:'OP4.4.3', txt:"'How ver+ works' partner package ready"},
@@ -1138,87 +1121,130 @@ const GOALS = [
             {code:'OP4.4.6', txt:'Chocó on website + quarterly refresh'},
             {code:'OP4.4.7', txt:'Needles Pulse live + monthly update'}
           ]}
-        ]
-      }
+      ]}
     ]
   }
 ];
 
-/* ── TREE BUILDER ── */
-function mkNode(type, opts) {
-  var code = opts.code, label = opts.label, color = opts.color;
-  var krs = opts.krs, teams = opts.teams, objs = opts.objs;
-
-  var wrap = document.createElement('div');
-  wrap.className = 'tn tn-' + type;
-  if (type !== 'kr') wrap.classList.add('tn-open');
-
-  var row = document.createElement('div');
-  row.className = 'tn-row';
-  if (type === 'goal' && color) row.style.cssText = 'border-color:' + color + ';';
-
-  if (type !== 'kr') {
-    var tog = document.createElement('span');
-    tog.className = 'tn-toggle';
-    tog.textContent = '▶';
-    row.appendChild(tog);
-  }
-
-  var codeEl = document.createElement('span');
-  codeEl.className = 'tn-code';
-  if (color && type !== 'kr') codeEl.style.color = color;
-  codeEl.textContent = code;
-  row.appendChild(codeEl);
-
-  var labelEl = document.createElement('span');
-  labelEl.className = 'tn-label';
-  labelEl.textContent = label;
-  row.appendChild(labelEl);
-
-  wrap.appendChild(row);
-
-  if (type !== 'kr') {
-    var children = document.createElement('div');
-    children.className = 'tn-children';
-
-    if (type === 'goal' && objs) {
-      objs.forEach(function(o) {
-        children.appendChild(mkNode('obj', {code: o.code, label: o.label, color: color, teams: o.teams}));
-      });
-    } else if (type === 'obj' && teams) {
-      teams.forEach(function(t) {
-        children.appendChild(mkNode('team', {code: t.tc, label: t.name, color: t.color, krs: t.krs}));
-      });
-    } else if (type === 'team' && krs) {
-      krs.forEach(function(k) {
-        children.appendChild(mkNode('kr', {code: k.code, label: k.txt, color: color}));
-      });
-    }
-
-    wrap.appendChild(children);
-
-    row.addEventListener('click', function() {
-      wrap.classList.toggle('tn-open');
-      children.classList.toggle('hidden');
-    });
-  }
-
-  return wrap;
-}
-
+/* ── BOARD BUILDER ── */
 function buildTree() {
   var canvas = document.getElementById('sandbox-canvas');
   if (!canvas) return;
   canvas.innerHTML = '';
+
+  var row = document.createElement('div');
+  row.className = 'goals-row';
+
   GOALS.forEach(function(g) {
-    var node = mkNode('goal', {code: g.code, label: g.label, color: g.color, objs: g.objs});
-    if (g.id !== 'g1') {
-      node.classList.remove('tn-open');
-      var ch = node.querySelector('.tn-children');
-      if (ch) ch.classList.add('hidden');
-    }
-    canvas.appendChild(node);
+    var col = document.createElement('div');
+    col.className = 'goal-col open';
+
+    // Goal header
+    var hdr = document.createElement('div');
+    hdr.className = 'goal-hdr';
+    hdr.style.cssText = 'border-color:' + g.color + ';';
+
+    var codeEl = document.createElement('span');
+    codeEl.className = 'goal-code';
+    codeEl.style.color = g.color;
+    codeEl.textContent = g.code;
+    hdr.appendChild(codeEl);
+
+    var lbl = document.createElement('span');
+    lbl.className = 'goal-label';
+    lbl.textContent = g.label;
+    hdr.appendChild(lbl);
+
+    var tog = document.createElement('span');
+    tog.className = 'goal-toggle';
+    tog.textContent = '▼';
+    hdr.appendChild(tog);
+
+    // Objectives container
+    var objsWrap = document.createElement('div');
+    objsWrap.className = 'goal-objs';
+
+    g.objs.forEach(function(o) {
+      var ob = document.createElement('div');
+      ob.className = 'obj-block open';
+
+      var oHdr = document.createElement('div');
+      oHdr.className = 'obj-hdr';
+
+      var oCode = document.createElement('span');
+      oCode.className = 'obj-code';
+      oCode.style.color = g.color;
+      oCode.textContent = o.code;
+      oHdr.appendChild(oCode);
+
+      var oLbl = document.createElement('span');
+      oLbl.className = 'obj-label';
+      oLbl.textContent = o.label;
+      oHdr.appendChild(oLbl);
+
+      var oTog = document.createElement('span');
+      oTog.className = 'obj-toggle';
+      oTog.textContent = '▼';
+      oHdr.appendChild(oTog);
+
+      ob.appendChild(oHdr);
+
+      // Teams row (horizontal)
+      var teamsRow = document.createElement('div');
+      teamsRow.className = 'obj-teams';
+
+      o.teams.forEach(function(t) {
+        var card = document.createElement('div');
+        card.className = 'team-card';
+
+        var th = document.createElement('div');
+        th.className = 'team-card-hdr';
+        th.style.color = t.color;
+        th.textContent = t.name;
+        card.appendChild(th);
+
+        t.krs.forEach(function(k) {
+          var kr = document.createElement('div');
+          kr.className = 'kr-row';
+          var kc = document.createElement('span');
+          kc.className = 'kr-code';
+          kc.textContent = k.code;
+          var kt = document.createElement('span');
+          kt.className = 'kr-txt';
+          kt.textContent = k.txt;
+          kr.appendChild(kc);
+          kr.appendChild(kt);
+          card.appendChild(kr);
+        });
+
+        teamsRow.appendChild(card);
+      });
+
+      ob.appendChild(teamsRow);
+
+      // Toggle objective
+      oHdr.addEventListener('click', function() {
+        ob.classList.toggle('open');
+        teamsRow.classList.toggle('hidden');
+        oTog.style.transform = ob.classList.contains('open') ? '' : 'rotate(-90deg)';
+      });
+
+      objsWrap.appendChild(ob);
+    });
+
+    // Toggle goal
+    hdr.addEventListener('click', function() {
+      col.classList.toggle('open');
+      objsWrap.classList.toggle('hidden');
+      tog.style.transform = col.classList.contains('open') ? '' : 'rotate(-90deg)';
+    });
+
+    col.appendChild(hdr);
+    col.appendChild(objsWrap);
+    row.appendChild(col);
   });
+
+  canvas.appendChild(row);
 }
 
 /* ── ZOOM / PAN ── */
@@ -1250,7 +1276,6 @@ function initSandbox() {
   }, {passive: false});
 
   vp.addEventListener('mousedown', function(e) {
-    if (e.target.closest && e.target.closest('.tn-row') && e.target.closest('.tn-kr')) return;
     sbDrag = true;
     vp.classList.add('dragging');
     sbLast = {x: e.clientX, y: e.clientY};
@@ -1275,6 +1300,7 @@ function initSandbox() {
 }
 
 document.addEventListener('DOMContentLoaded', function() { buildTree(); initSandbox(); });
+
 
 </script>
 </body>
