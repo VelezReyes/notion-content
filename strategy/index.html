@@ -845,8 +845,10 @@ html:has(.vp5) { scroll-behavior: smooth; }
 .vp5 .f07__duo .vp5-card { padding: 32px; gap: 12px; }
 .vp5 .f07__duo--one { grid-template-columns: 1fr; }
 .vp5 .f07__dplus { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; padding: 40px; }
-.vp5 .f07__dplus-mark { font-family: var(--vp5-display); font-size: 44px; line-height: 1; white-space: nowrap; }
-.vp5 .f07__dplus-mark span { color: var(--vp5-morado); }
+.vp5 .f07__dplus-mark { margin: 0; line-height: 0; }
+.vp5 .f07__dplus-mark img { width: 260px; max-width: 100%; height: auto; }
+.vp5 .f07__dplus { border: 1.5px solid var(--vp5-negro); background: var(--vp5-crema); }
+.vp5 .f07__dplus-body { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .vp5 .f07__needle { gap: 14px; padding: 36px 40px; border: 1.5px solid var(--vp5-negro); background: transparent; }
 .vp5 .f07__needle .vp5-sub { font-size: 28px; }
 .vp5 .f07__fig { font-weight: 400; background: linear-gradient(transparent 62%, rgba(166,43,255,.35) 62%, rgba(166,43,255,.35) 92%, transparent 92%); padding: 0 .08em; }
@@ -868,7 +870,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
   .vp5 .f07__levels, .vp5 .f07__duo { grid-template-columns: 1fr; }
   .vp5 .f07__duo .vp5-card { padding: 26px; }
   .vp5 .f07__dplus { grid-template-columns: 1fr; gap: 14px; padding: 28px 24px; }
-  .vp5 .f07__dplus-mark { font-size: 36px; }
+  .vp5 .f07__dplus-mark img { width: 210px; }
   .vp5 .f07__needle { padding: 28px 24px; }
   .vp5 .f07__needle .vp5-sub { font-size: 22px; }
 }
@@ -912,9 +914,12 @@ html:has(.vp5) { scroll-behavior: smooth; }
           </div>
         </div>
 
-        <div class="vp5-card vp5-card--negro f07__dplus">
-          <p class="f07__dplus-mark">Democracia<span>+</span></p>
-          <p class="vp5-p">Una red no partidista de organizaciones de toda América Latina que <strong>atrae, selecciona, forma y acompaña a líderes políticos</strong> antes, durante y después de las elecciones, en todo el espectro ideológico.</p>
+        <div class="vp5-card vp5-card--crema-2 f07__dplus">
+          <h3 class="f07__dplus-mark"><img src="https://velezreyesmas.com/wp-content/uploads/2026/12/dmas.png" alt="Democracia+" width="1844" height="208"></h3>
+          <div class="f07__dplus-body">
+            <p class="vp5-p">Una red no partidista de organizaciones de toda América Latina que <strong>atrae, selecciona, forma y acompaña a líderes políticos</strong> antes, durante y después de las elecciones, en todo el espectro ideológico.</p>
+            <a class="vp5-btn vp5-btn--negro" href="https://democraciamas.com/" target="_blank" rel="noopener">Conoce más <span class="vp5-btn__arrow" aria-hidden="true">↗</span><span class="vp5-sr"> sobre Democracia+ (abre en una pestaña nueva)</span></a>
+          </div>
         </div>
 
         <div class="vp5-card f07__needle">
