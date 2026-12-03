@@ -112,16 +112,65 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
 .align-kr-txt{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.6}
 .align-kr-txt strong{color:var(--text)}
 
+/* ── LIGHT MODE ── */
+body.light{
+  --bg:#F4F4EE;--card:#EAEAE4;--card2:#E2E2DC;
+  --border:#D5D5CC;--border2:#C8C8BF;
+  --text:#111111;--muted:#666655;--muted2:#999988;--white:#111111;
+}
+body.light .page-header{background:rgba(0,0,0,.02)}
+body.light .tabs-nav{background:rgba(0,0,0,.015)}
+body.light .c-tbd{background:rgba(0,0,0,.06);color:#777;border-color:rgba(0,0,0,.12)}
+body.light .c-owner{background:rgba(0,0,0,.06);color:#444;border-color:rgba(0,0,0,.12)}
+body.light .note{background:rgba(166,43,255,.05);border-color:rgba(166,43,255,.2)}
+body.light .note-amber{background:rgba(245,158,11,.05);border-color:rgba(245,158,11,.2)}
+body.light .align-obj-card{background:#EAEAE4}
+
+/* ── MODE BUTTON ── */
+#mode-btn{position:fixed;top:14px;right:20px;font-size:11px;font-weight:800;padding:6px 13px;border-radius:20px;cursor:pointer;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-family:'Montserrat',sans-serif;letter-spacing:.04em;z-index:999;transition:all .2s}
+body.light #mode-btn{background:rgba(0,0,0,.07);border-color:rgba(0,0,0,.15);color:rgba(0,0,0,.6)}
+
+/* ── SANDBOX TREE ── */
+.map-hint{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:12px}
+.sandbox-vp{width:100%;height:calc(100vh - 200px);min-height:420px;overflow:hidden;position:relative;border:1px solid var(--border);border-radius:12px;background:var(--card);cursor:grab;touch-action:none}
+.sandbox-vp.dragging{cursor:grabbing}
+.sandbox-canvas{position:absolute;top:28px;left:28px;transform-origin:top left;user-select:none;padding-bottom:40px}
+.tn{position:relative;padding-left:20px}
+.tn-row{display:inline-flex;align-items:flex-start;gap:8px;padding:6px 12px;border-radius:8px;cursor:pointer;transition:background .12s;white-space:nowrap;max-width:520px}
+.tn-row:hover{background:rgba(255,255,255,.07)}
+body.light .tn-row:hover{background:rgba(0,0,0,.05)}
+.tn-children{padding-left:22px;margin-top:2px;border-left:1px solid var(--border2)}
+.tn-children.hidden{display:none}
+.tn::before{content:'';position:absolute;left:0;top:17px;width:14px;height:1px;background:var(--border2)}
+.tn-goal .tn-row{background:transparent;border:2px solid;border-radius:10px;padding:8px 16px;margin-bottom:4px}
+.tn-code{font-size:9.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0;margin-top:2px}
+.tn-label{font-size:13px;font-weight:700;line-height:1.3}
+.tn-obj .tn-label{font-size:12.5px}
+.tn-team .tn-label{font-size:12px;font-weight:800}
+.tn-kr .tn-row{padding:4px 10px;cursor:default;max-width:600px}
+.tn-kr .tn-row:hover{background:transparent}
+.tn-kr .tn-label{font-size:11.5px;font-weight:600;color:var(--muted);white-space:normal;line-height:1.4}
+.tn-kr .tn-code{color:var(--muted2)}
+.tn-toggle{font-size:9px;color:var(--muted2);flex-shrink:0;width:12px;text-align:center;transition:transform .15s;margin-top:4px}
+.tn-open > .tn-row > .tn-toggle{transform:rotate(90deg)}
+.sandbox-controls{position:absolute;bottom:14px;right:14px;display:flex;gap:6px;z-index:10;align-items:center}
+.sandbox-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:16px;font-weight:700;width:30px;height:30px;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:monospace;transition:background .1s}
+.sandbox-btn:hover{background:var(--border)}
+.sandbox-zoom-label{background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:10px;font-weight:700;padding:0 10px;height:30px;border-radius:7px;display:flex;align-items:center;font-family:'Montserrat',sans-serif;min-width:48px;justify-content:center}
+
 @media(max-width:700px){
   .page-header,.tab-panel{padding:16px}
   .krs{padding-left:0}
   .team-hdr{flex-direction:column;align-items:flex-start}
   .goals-summary{grid-template-columns:1fr 1fr}
+  #map-root{flex-direction:column}
+  .map-goal-col{flex:none;width:100%}
 }
 </style>
 </head>
 <body>
 
+<button id="mode-btn" onclick="toggleMode()">◑ Dark</button>
 <div class="page-header">
   <div class="ph-top">
     <img class="ph-logo" src="https://github.com/VelezReyes/notion-content/blob/main/verhuellas/media/pvr_logo_negative_main_version.png?raw=true" alt="VélezReyes+">
@@ -153,376 +202,16 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
      ALIGNMENT TAB
      ═══════════════════════════════════════════════════════════ -->
 <div id="tab-align" class="tab-panel active">
-
-  <div class="goals-summary">
-    <div class="gs-card">
-      <div class="gs-label g1t" style="color:var(--green)">Goal 1 · Move the Needles</div>
-      <div class="gs-title">Every needle moves 5% in reach</div>
-      <div class="gs-objs">
-        <div class="gs-obj"><span class="gs-obj-code">1.1</span><span class="gs-obj-txt">Learning: 250K children; 1,250 youth higher income</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">1.2</span><span class="gs-obj-txt">Public services: 5M people reached</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">1.3</span><span class="gs-obj-txt">Politicians: 2 countries, Better Politicians Index</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">1.4</span><span class="gs-obj-txt">Chocó: 10K benefited from interventions</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">1.5</span><span class="gs-obj-txt">100% projects with baseline to measure depth</span></div>
-      </div>
+  <p class="map-hint">Clic para expandir · scroll para zoom · arrastrar para mover</p>
+  <div class="sandbox-vp" id="sandbox">
+    <div class="sandbox-controls">
+      <button class="sandbox-btn" onclick="sbZoom(0.15)">+</button>
+      <span class="sandbox-zoom-label" id="sbZoomLabel">100%</span>
+      <button class="sandbox-btn" onclick="sbZoom(-0.15)">−</button>
+      <button class="sandbox-btn" onclick="sbReset()" title="Reset">↺</button>
     </div>
-    <div class="gs-card">
-      <div class="gs-label" style="color:var(--blue)">Goal 2 · Execute on our Gates</div>
-      <div class="gs-title">Every envelope in full</div>
-      <div class="gs-objs">
-        <div class="gs-obj"><span class="gs-obj-code">2.1</span><span class="gs-obj-txt">US$31.7M executed — all envelopes</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">2.2</span><span class="gs-obj-txt">7 new projects through Create gate</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">2.3</span><span class="gs-obj-txt">3 new projects through LatAm Scale</span></div>
-      </div>
-    </div>
-    <div class="gs-card">
-      <div class="gs-label" style="color:var(--purple)">Goal 3 · Have Additionality</div>
-      <div class="gs-title">NPS, orgs, scale, Peru</div>
-      <div class="gs-objs">
-        <div class="gs-obj"><span class="gs-obj-code">3.1</span><span class="gs-obj-txt">NPS 80+ across the portfolio</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">3.2</span><span class="gs-obj-txt">60% of portfolio orgs report additionality</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">3.3</span><span class="gs-obj-txt">3 projects scaled up by others</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">3.4</span><span class="gs-obj-txt">4 new projects in Peru</span></div>
-      </div>
-    </div>
-    <div class="gs-card">
-      <div class="gs-label" style="color:var(--amber)">Goal 4 · Conducive Infra</div>
-      <div class="gs-title">SLAs, evidence, AI, visibility</div>
-      <div class="gs-objs">
-        <div class="gs-obj"><span class="gs-obj-code">4.1</span><span class="gs-obj-txt">100% portfolio with evidence plan in dashboard</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">4.2</span><span class="gs-obj-txt">90% of VERE and VER+ SLAs met</span></div>
-        <div class="gs-obj"><span class="gs-obj-code">4.3</span><span class="gs-obj-txt">6 internal practices optimized with AI</span></div>
-        <div class="gs-obj"><span class="gs-obj-code" style="color:var(--yellow)">4.4</span><span class="gs-obj-txt" style="color:var(--yellow)">NEW · Visibility to principals, partners, public</span></div>
-      </div>
-    </div>
+    <div class="sandbox-canvas" id="sandbox-canvas"></div>
   </div>
-
-  <!-- GOAL 1 -->
-  <div class="align-section">
-    <div class="goal-sec-hdr">
-      <span class="g-badge g1b">G1</span>
-      <span class="goal-sec-title g1t">Move the Needles</span>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">1.1</span>
-        <span class="align-obj-name">Learning</span>
-        <span class="align-obj-tgt">250K children reached · 1,250 youth on path to higher income</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E1.1.1</strong> 250K children reached · <strong>E1.1.2</strong> 1,250 youth on path to higher income</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-km">KM</span>
-          <span class="align-kr-txt"><strong>KM1.5.1–3</strong> Project baselines designed, conducted and tools identified (supports depth measurement across all needles)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">1.2</span>
-        <span class="align-obj-name">Public Services</span>
-        <span class="align-obj-tgt">5M people reached by services we influence · AI Native Colombia</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI1.2.1</strong> Reach 5M people through services we influence (AI-Native Colombia roadmap + 3 pilots; 3+ projects in other priority countries)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">1.3</span>
-        <span class="align-obj-name">Politicians</span>
-        <span class="align-obj-tgt">2 countries with Better Politicians Index launched · demand pilot</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-dp">D+</span>
-          <span class="align-kr-txt"><strong>D1.1</strong> Index in 2 countries co-signed with external institutions · <strong>D1.2</strong> Demand pilots in 2 countries before elections · <strong>D1.3</strong> Visual Case produced and launched</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-km">KM</span>
-          <span class="align-kr-txt"><strong>KM1.3.1</strong> Design Better Politicians Index and secure approval (Q1) · <strong>KM1.3.2</strong> Launch index in at least 2 countries (by end Q3)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">1.4</span>
-        <span class="align-obj-name">Chocó</span>
-        <span class="align-obj-tgt">10K people benefited from our interventions</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E1.4.1</strong> 10K people benefited from our interventions in Chocó</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-km">KM</span>
-          <span class="align-kr-txt"><strong>KM1.5.1–3</strong> Baselines include Chocó interventions to enable depth measurement</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">1.5</span>
-        <span class="align-obj-name">Project Baselines</span>
-        <span class="align-obj-tgt">100% of projects with a baseline to measure depth in 2028</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-km">KM</span>
-          <span class="align-kr-txt"><strong>KM1.5.1</strong> Design baseline protocol · <strong>KM1.5.2</strong> Conduct project baselines (Q1–Q4) · <strong>KM1.5.3</strong> Identify learning assessment tools</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- GOAL 2 -->
-  <div class="align-section">
-    <div class="goal-sec-hdr">
-      <span class="g-badge g2b">G2</span>
-      <span class="goal-sec-title g2t">Execute on our Gates</span>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">2.1</span>
-        <span class="align-obj-name">US$31.7M Executed</span>
-        <span class="align-obj-tgt">Every envelope in full: Chocó 12 · Edu portfolio 6 · Edu innovation 5 · PL&amp;I 2.5 · AI Native 2.5 · D+ 3.7</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E2.1.1</strong> $6M education portfolio · <strong>E2.1.2</strong> $5M education innovation · <strong>E2.1.3</strong> $12M Chocó strategy</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI2.1.1</strong> Execute USD 2.5M — AI-Native Colombia · <strong>PLI2.1.2</strong> Execute USD 2.5M in 3+ other contributing projects</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-ops">P&amp;O</span>
-          <span class="align-kr-txt"><strong>OP2.1.1</strong> Budget execution dashboard (P&amp;L + balance sheet) integrated with OKRs · <strong>OP2.1.2</strong> Monthly report vs envelopes shared with leadership</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-dp">D+</span>
-          <span class="align-kr-txt"><strong>D3.1</strong> D+ envelope executed in full ($3.7M)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">2.2</span>
-        <span class="align-obj-name">Create Gate</span>
-        <span class="align-obj-tgt">7 new projects through Create: incubation, early stage, venture building</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E2.2.1</strong> 5 projects through Create gate</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI2.2.1</strong> At least 2 new projects through the Create gate</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-tech">Tech</span>
-          <span class="align-kr-txt"><strong>T2.2.1</strong> Product operating model approved and built into Concept Note and Memo templates · <strong>T2.2.2</strong> Tech-material initiatives reach gate with complete product brief · <strong>T2.2.3</strong> Tech experiments brought to Create gate decision with evidence</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">2.3</span>
-        <span class="align-obj-name">LatAm Scale</span>
-        <span class="align-obj-tgt">3 new projects through LatAm Scale: a proven solution taken to new countries</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E2.3.1</strong> 2 projects through LatAm Scale</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI2.3.1</strong> At least 1 new project through LatAm Scale gate</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- GOAL 3 -->
-  <div class="align-section">
-    <div class="goal-sec-hdr">
-      <span class="g-badge g3b">G3</span>
-      <span class="goal-sec-title g3t">Have Additionality</span>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">3.1 · 3.2</span>
-        <span class="align-obj-name">NPS &amp; Additionality</span>
-        <span class="align-obj-tgt">NPS 80+ across portfolio · 60% of orgs report ver+ additionality</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E3.1.1</strong> 80+ NPS across the portfolio · <strong>E3.2.1</strong> 60% of portfolio orgs report ver+ additionality</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI3.1.1</strong> NPS 80+ in PL&amp;I portfolio · <strong>PLI3.2.1</strong> 60% of PL&amp;I orgs report additionality</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-dp">D+</span>
-          <span class="align-kr-txt"><strong>D2.2</strong> NPS 80+ and at least 6 of 8 D+ partners report additionality</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-km">KM</span>
-          <span class="align-kr-txt"><strong>KM3.1.1</strong> Design year-end grantee survey (Q3) · <strong>KM3.1.2</strong> Field survey and report portfolio NPS and additionality (Q4)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">3.3</span>
-        <span class="align-obj-name">Scaled by Others</span>
-        <span class="align-obj-tgt">3 projects scaled up by others: government or market</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E3.3.1</strong> 2 projects scaled up by others</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI3.3.1</strong> At least 1 project scaled up by government or market</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">3.4</span>
-        <span class="align-obj-name">Peru Expansion</span>
-        <span class="align-obj-tgt">4 new projects in Peru</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E3.4.1</strong> 2 new projects in Peru</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI3.4.1</strong> At least 2 new projects in Peru (Code for Peru; CDPI Digital ID)</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- GOAL 4 -->
-  <div class="align-section">
-    <div class="goal-sec-hdr">
-      <span class="g-badge g4b">G4</span>
-      <span class="goal-sec-title g4t">Conducive Infra</span>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">4.1</span>
-        <span class="align-obj-name">Evidence Plan</span>
-        <span class="align-obj-tgt">100% of portfolio with evidence plan, tracked against needles in a dashboard</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI4.1.1</strong> 100% of PL&amp;I portfolio with evidence plan tracked in dashboard</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-km">KM</span>
-          <span class="align-kr-txt"><strong>KM4.1.1</strong> Design dashboard · <strong>KM4.1.2</strong> Launch and maintain (Q1→Q4) · <strong>KM4.1.3</strong> Report to principals (Q2 and Q4)</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-dp">D+</span>
-          <span class="align-kr-txt"><strong>D3.2</strong> 100% of D+ portfolio (8 of 8) with evidence plan and quarterly reporting</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E4.1.1</strong> 100% of education portfolio with evidence plan tracked against needles</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">4.2</span>
-        <span class="align-obj-name">SLAs</span>
-        <span class="align-obj-tgt">90% of ver+ commitments under VERE and VER+ SLAs met</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-ops">P&amp;O</span>
-          <span class="align-kr-txt"><strong>OP4.2.1–6</strong> SLA catalog in Way2BeOne · P&amp;O SLAs met · Due diligence ≤6 days · Signatures within 2 business days · Booking within SLA · MEL/investment SLAs added</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card">
-      <div class="align-obj-hdr">
-        <span class="align-obj-num">4.3</span>
-        <span class="align-obj-name">AI Practices</span>
-        <span class="align-obj-tgt">6 internal practices optimized using AI — clear outcome measured</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-ops">P&amp;O</span>
-          <span class="align-kr-txt"><strong>OP4.3.1–6</strong> AI for: DD pre-check · DD dashboard · Budget execution report · OKR tracking · Travel spend report · Travel booking optimization</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-tech">Tech</span>
-          <span class="align-kr-txt"><strong>T4.3.1</strong> Tech products get evidence-based decisions each quarter · <strong>T4.3.2</strong> AI-redesigned practices show sustained improvement (Tech's share of the 6)</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-dp">D+</span>
-          <span class="align-kr-txt"><strong>D3.3</strong> 3 internal D+ practices running with AI, time saved measured (renewals, reporting, KPI tracking)</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-pli">PL&amp;I</span>
-          <span class="align-kr-txt"><strong>PLI4.3.1</strong> Contribute to at least 2 internal practices optimized with AI</span>
-        </div>
-        <div class="align-row">
-          <span class="team-tag tt-edu">Education</span>
-          <span class="align-kr-txt"><strong>E4.3.1</strong> 2 internal practices optimized using AI that produce clear outcome/value added</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="align-obj-card" style="border-color:rgba(243,255,0,.2)">
-      <div class="align-obj-hdr" style="border-bottom-color:rgba(243,255,0,.15)">
-        <span class="align-obj-num" style="color:var(--yellow)">4.4 · NEW</span>
-        <span class="align-obj-name" style="color:var(--yellow)">Visibility</span>
-        <span class="align-obj-tgt">Visibility of ver+ to principals, partner organizations and the public</span>
-      </div>
-      <div class="align-rows">
-        <div class="align-row">
-          <span class="team-tag tt-ops">P&amp;O</span>
-          <span class="align-kr-txt"><strong>OP4.4.1–9</strong> New ver+ website · Principals' view · Partner package · Charity report · Charity approvals · Chocó section live · Chocó results refreshed · Needles Pulse live · Needles Pulse updated monthly</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
 </div><!-- /tab-align -->
 
 
@@ -539,8 +228,6 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
       <span class="ph-goal ph-g4">G4</span>
     </div>
   </div>
-  <div class="note note-amber"><strong>Owners TBD</strong> — All KRs pending owner assignment by Leandro. Tracking type (Task / KPI) to be defined per KR before loading in Profit.co.</div>
-
   <!-- G1 -->
   <div class="goal-section">
     <div class="goal-sec-hdr"><span class="g-badge g1b">G1</span><span class="goal-sec-title g1t">Move the Needles</span></div>
@@ -1108,7 +795,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D1.1</div>
-        <div class="obj-info"><div class="obj-name">Better Politicians Index in 2 countries</div><div class="obj-target">100% of sitting national legislators scored · validated by external panel · co-signed</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 1.3 · Politicians: 2 countries with Better Politicians Index</div><div class="obj-name">Better Politicians Index live in 2 countries, co-signed with external institutions</div><div class="obj-target">100% of sitting national legislators scored · validated by external panel</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D1.1</span><span class="kr-txt">Index launched in 2 countries co-signed with external institutions: 100% of sitting national legislators scored and validated by an external panel</span><span class="kr-meta"><span class="chip c-kpi">KPI</span><span class="chip c-owner">CEO</span><span class="chip c-q">2 countries · Q4</span></span></div>
@@ -1118,7 +805,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D1.2</div>
-        <div class="obj-info"><div class="obj-name">"Demand" pilots — voters ask for better politicians</div><div class="obj-target">Running in 2 countries before elections</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 1.3 · Politicians: demand pilots before elections</div><div class="obj-name">"Demand" pilots — voters ask for better politicians</div><div class="obj-target">Running in 2 countries before elections (H2 2027)</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D1.2</span><span class="kr-txt">The "Demand" pilots running in 2 countries before elections</span><span class="kr-meta"><span class="chip c-task">Task</span><span class="chip c-owner">CEO</span><span class="chip c-q">H2 2027</span></span></div>
@@ -1128,7 +815,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D1.3</div>
-        <div class="obj-info"><div class="obj-name">Visual Case — teaching case produced and launched</div><div class="obj-target">Product launch on 2–3 digital platforms</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 3.2–3.3 · Additionality and scale — Visual Case as evidence</div><div class="obj-name">Visual Case produced and launched</div><div class="obj-target">Teaching case on 2–3 digital platforms</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D1.3</span><span class="kr-txt">The Visual Case produced and launched on 2–3 digital platforms</span><span class="kr-meta"><span class="chip c-task">Task</span><span class="chip c-owner">CEO</span></span></div>
@@ -1147,7 +834,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D2.1</div>
-        <div class="obj-info"><div class="obj-name">Multi-year grants renewal</div><div class="obj-target">8 of 8 organizations on three-to-five-year grants</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 2.1 · Grants / D+ envelope in full</div><div class="obj-name">Multi-year grants renewal — 8 of 8 organizations</div><div class="obj-target">3–5 year grants · full D+ portfolio</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D2.1</span><span class="kr-txt">8 of 8 organizations on three-to-five-year grants renewal</span><span class="kr-meta"><span class="chip c-kpi">KPI</span><span class="chip c-owner">Manager</span><span class="chip c-q">8 of 8</span></span></div>
@@ -1157,7 +844,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D2.2</div>
-        <div class="obj-info"><div class="obj-name">Partners value the network</div><div class="obj-target">NPS 80+ · at least 6 of 8 report D+ additionality</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 3.1–3.2 · NPS 80+ and 60% orgs report additionality</div><div class="obj-name">Partners value the network — NPS and additionality</div><div class="obj-target">NPS 80+ · at least 6 of 8 D+ partners report additionality</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D2.2</span><span class="kr-txt">Partners value the network: NPS 80+ and at least 6 of 8 report D+ additionality</span><span class="kr-meta"><span class="chip c-kpi">KPI</span><span class="chip c-owner">Manager</span></span></div>
@@ -1167,7 +854,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D2.3</div>
-        <div class="obj-info"><div class="obj-name">Stellar-case candidates — 2028 pipeline</div><div class="obj-target">First cohort of ~50 candidates from 7 countries · proportionality &lt;60% per side</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 3.4 · 4 new projects in Peru / wider network expansion</div><div class="obj-name">Stellar-case candidates — 2028 pipeline</div><div class="obj-target">First cohort ~50 candidates from 7 countries · no side above 60%</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D2.3</span><span class="kr-txt">First cohort of ~50 stellar-case candidates selected from all 7 countries for 2028, no side above 60%</span><span class="kr-meta"><span class="chip c-task">Task</span><span class="chip c-owner">CEO</span><span class="chip c-q">~30 alumni · Q4</span></span></div>
@@ -1186,7 +873,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D3.1</div>
-        <div class="obj-info"><div class="obj-name">D+ envelope executed in full</div><div class="obj-target">$3.7M · 100% execution</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 2.1 · US$31.7M executed — D+ envelope $3.7M</div><div class="obj-name">D+ envelope executed in full</div><div class="obj-target">$3.7M · 100% execution</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D3.1</span><span class="kr-txt">D+ envelope executed in full</span><span class="kr-meta"><span class="chip c-kpi">KPI</span><span class="chip c-owner">CEO</span><span class="chip c-q">100%</span></span></div>
@@ -1196,7 +883,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D3.2</div>
-        <div class="obj-info"><div class="obj-name">Portfolio evidence plans</div><div class="obj-target">100% of D+ portfolio — 8 of 8 — with evidence plan + quarterly reporting</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 4.1 · 100% portfolio with evidence plan in dashboard</div><div class="obj-name">D+ portfolio evidence plans — 8 of 8</div><div class="obj-target">Evidence plan + quarterly reporting for every D+ organization</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D3.2</span><span class="kr-txt">100% of the D+ portfolio (8 of 8) with an evidence plan and reporting, every quarter</span><span class="kr-meta"><span class="chip c-kpi">KPI</span><span class="chip c-owner">CEO</span></span></div>
@@ -1206,7 +893,7 @@ body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;
     <div class="obj-block">
       <div class="obj-hdr">
         <div class="obj-code" style="color:var(--purple)">D3.3</div>
-        <div class="obj-info"><div class="obj-name">AI practices with time saved measured</div><div class="obj-target">3 D+ practices: renewals · reporting · KPI tracking</div></div>
+        <div class="obj-info"><div class="obj-inst">Institutional 4.3 · 6 internal practices optimized with AI</div><div class="obj-name">D+ AI practices — 3 of the institutional 6</div><div class="obj-target">Renewals · reporting · KPI tracking — time saved measured</div></div>
       </div>
       <div class="krs">
         <div class="kr"><span class="kr-code">D3.3</span><span class="kr-txt">Internal practices running with AI, with time saved measured: renewals, reporting, KPI tracking</span><span class="kr-meta"><span class="chip c-task">Task</span><span class="chip c-owner">Manager</span><span class="chip c-q">3 practices · Q4</span></span></div>
@@ -1222,6 +909,373 @@ function switchTab(id, btn) {
   document.getElementById('tab-' + id).classList.add('active');
   btn.classList.add('active');
 }
+
+/* ── LIGHT / DARK TOGGLE ── */
+function toggleMode() {
+  const isLight = document.body.classList.toggle('light');
+  document.getElementById('mode-btn').textContent = isLight ? '☀︎ Light' : '◑ Dark';
+}
+
+/* ── CONCEPT MAP ── */
+/* ── SANDBOX TREE DATA ── */
+const GOALS = [
+  { id:'g1', code:'G1', label:'Move the Needles', color:'#27CF77',
+    objs:[
+      { id:'o1_1', code:'1.1', label:'Learning through tech-driven education innovation',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E1.1.1', txt:'250K children reached via tech-driven programs'},
+            {code:'E1.1.2', txt:'1,250 youth on a path to higher income'}
+          ]},
+          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+            {code:'KM1.5.1', txt:'Design baseline protocol for 2 programs'},
+            {code:'KM1.5.2', txt:'Conduct baselines in 2 programs'},
+            {code:'KM1.5.3', txt:'Learning assessment tools in 3 programs'}
+          ]}
+        ]
+      },
+      { id:'o1_2', code:'1.2', label:'Public services designed with and for citizens',
+        teams:[
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI1.2.1', txt:'Reach 5M people with redesigned public services'}
+          ]}
+        ]
+      },
+      { id:'o1_3', code:'1.3', label:'Democracy is evidence-based and representative',
+        teams:[
+          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+            {code:'D1.1', txt:'Index co-signed in 2 countries'},
+            {code:'D1.2', txt:'Demand-side pilots in 2 cities'},
+            {code:'D1.3', txt:'Visual Case for Democracy published'}
+          ]},
+          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+            {code:'KM1.3.1', txt:'Design BPI Q1'},
+            {code:'KM1.3.2', txt:'Launch BPI in 2 countries Q3'}
+          ]}
+        ]
+      },
+      { id:'o1_4', code:'1.4', label:'Chocó and Peru as models for systemic change',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E1.4.1', txt:'10K people benefited in Chocó programs'}
+          ]}
+        ]
+      }
+    ]
+  },
+  { id:'g2', code:'G2', label:'Build the Machine', color:'#3B82F6',
+    objs:[
+      { id:'o2_1', code:'2.1', label:'Strong, diversified financial base',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E2.1.1', txt:'$6M total Education portfolio secured'},
+            {code:'E2.1.2', txt:'$5M in innovation funding confirmed'},
+            {code:'E2.1.3', txt:'$12M Chocó pipeline confirmed'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI2.1.1', txt:'$2.5M AI-Native pipeline confirmed'},
+            {code:'PLI2.1.2', txt:'$2.5M from 3+ new projects'}
+          ]},
+          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+            {code:'OP2.1.1', txt:'Budget execution dashboard live Q1'},
+            {code:'OP2.1.2', txt:'Monthly budget report to leadership'},
+            {code:'OP2.2.1', txt:'OPEX vs budget tracked monthly'},
+            {code:'OP2.2.2', txt:'OPEX reforecast S1 complete'},
+            {code:'OP2.2.3', txt:'Travel spend report live'},
+            {code:'OP2.2.4', txt:'Deel cards issue resolved'}
+          ]},
+          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+            {code:'D3.1', txt:'D+ full envelope delivered'}
+          ]}
+        ]
+      },
+      { id:'o2_2', code:'2.2', label:'Disciplined innovation pipeline',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E2.2.1', txt:'5 Education projects through Create gate'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI2.2.1', txt:'2 PL&I projects through Create gate'}
+          ]},
+          { name:'Tech', tc:'T', color:'#22C4CF', krs:[
+            {code:'T2.2.1', txt:'Product operating model defined'},
+            {code:'T2.2.2', txt:'80% tech initiatives gate-ready'},
+            {code:'T2.2.3', txt:'2 experiments advanced to Create'}
+          ]}
+        ]
+      },
+      { id:'o2_3', code:'2.3', label:'Scale what works in Latin America',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E2.3.1', txt:'2 Education projects at LatAm Scale'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI2.3.1', txt:'1 PL&I project at LatAm Scale'}
+          ]}
+        ]
+      }
+    ]
+  },
+  { id:'g3', code:'G3', label:'Love Our Partners', color:'#A62BFF',
+    objs:[
+      { id:'o3_1', code:'3.1', label:'Partners are transformed, not just served',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E3.1.1', txt:'NPS 80+ for Education partners'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI3.1.1', txt:'NPS 80+ for PL&I partners'}
+          ]},
+          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+            {code:'D2.1', txt:'NPS 80+ from D+ partners'}
+          ]},
+          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+            {code:'KM3.1.1', txt:'Design year-end partner survey Q3'},
+            {code:'KM3.1.2', txt:'Field + report partner survey Q4'}
+          ]}
+        ]
+      },
+      { id:'o3_2', code:'3.2', label:'We generate real additionality',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E3.2.1', txt:'60% additionality confirmed in Education'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI3.2.1', txt:'60% additionality confirmed in PL&I'}
+          ]},
+          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+            {code:'D2.2', txt:'6/8 D+ partners report additionality'}
+          ]}
+        ]
+      },
+      { id:'o3_3', code:'3.3', label:'Scaled models remain partner-centered',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E3.3.1', txt:'2 Education scaled programs with high NPS'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI3.3.1', txt:'1 PL&I scaled program with high NPS'}
+          ]}
+        ]
+      },
+      { id:'o3_4', code:'3.4', label:'Peru is a proof-of-concept market',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E3.4.1', txt:'2 Education programs live in Peru'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI3.4.1', txt:'2 PL&I programs live in Peru (Code for Peru + CDPI)'}
+          ]}
+        ]
+      }
+    ]
+  },
+  { id:'g4', code:'G4', label:'Run Well', color:'#F59E0B',
+    objs:[
+      { id:'o4_1', code:'4.1', label:'Every team knows its impact',
+        teams:[
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E4.1.1', txt:'100% Education portfolio OKR-aligned'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI4.1.1', txt:'100% PL&I portfolio OKR-aligned'}
+          ]},
+          { name:'KM', tc:'KM', color:'#22C4CF', krs:[
+            {code:'KM4.1.1', txt:'Design OKR impact dashboard Q1'},
+            {code:'KM4.1.2', txt:'Launch + maintain dashboard Q2'},
+            {code:'KM4.1.3', txt:'Report to principals Q4'}
+          ]},
+          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+            {code:'D3.2', txt:'8/8 D+ partners OKR-aligned'}
+          ]}
+        ]
+      },
+      { id:'o4_2', code:'4.2', label:'Operations are fast and reliable',
+        teams:[
+          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+            {code:'OP4.2.1', txt:'SLA catalog published Q1'},
+            {code:'OP4.2.2', txt:'P&O SLAs met 90%+ each quarter'},
+            {code:'OP4.2.3', txt:'DD cycle ≤6 days'},
+            {code:'OP4.2.4', txt:'Signatures turnaround ≤2 days'},
+            {code:'OP4.2.5', txt:'Hotels/tickets SLA met'},
+            {code:'OP4.2.6', txt:'MEL SLAs added Q2'}
+          ]}
+        ]
+      },
+      { id:'o4_3', code:'4.3', label:'AI multiplies our capacity',
+        teams:[
+          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+            {code:'OP4.3.1', txt:'AI DD pre-check tool live'},
+            {code:'OP4.3.2', txt:'DD dashboard live'},
+            {code:'OP4.3.3', txt:'Budget AI tool live'},
+            {code:'OP4.3.4', txt:'OKR AI tool live'},
+            {code:'OP4.3.5', txt:'Travel spend AI report live'},
+            {code:'OP4.3.6', txt:'Travel booking AI live'}
+          ]},
+          { name:'Tech', tc:'T', color:'#22C4CF', krs:[
+            {code:'T4.3.1', txt:'Evidence-based product decisions framework'},
+            {code:'T4.3.2', txt:'AI improvements sustained Q4'}
+          ]},
+          { name:'Democracia+', tc:'D', color:'#A62BFF', krs:[
+            {code:'D3.3', txt:'AI practices documented + time saved tracked'}
+          ]},
+          { name:'Education', tc:'E', color:'#27CF77', krs:[
+            {code:'E4.3.1', txt:'2 AI practices adopted in Education'}
+          ]},
+          { name:'PL&I', tc:'PLI', color:'#6366F1', krs:[
+            {code:'PLI4.3.1', txt:'Contributes to 2 AI practice adoptions'}
+          ]}
+        ]
+      },
+      { id:'o4_4', code:'4.4', label:'Our brand opens doors',
+        teams:[
+          { name:'People & Ops', tc:'OP', color:'#F59E0B', krs:[
+            {code:'OP4.4.1', txt:'New ver+ website live Q2'},
+            {code:'OP4.4.2', txt:"Principals' view for D+M live Q3"},
+            {code:'OP4.4.3', txt:"'How ver+ works' partner package ready"},
+            {code:'OP4.4.4', txt:'Annual charity report to principals'},
+            {code:'OP4.4.5', txt:'90% charity GO approved by Q4'},
+            {code:'OP4.4.6', txt:'Chocó on website + quarterly refresh'},
+            {code:'OP4.4.7', txt:'Needles Pulse live + monthly update'}
+          ]}
+        ]
+      }
+    ]
+  }
+];
+
+/* ── TREE BUILDER ── */
+function mkNode(type, opts) {
+  var code = opts.code, label = opts.label, color = opts.color;
+  var krs = opts.krs, teams = opts.teams, objs = opts.objs;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'tn tn-' + type;
+  if (type !== 'kr') wrap.classList.add('tn-open');
+
+  var row = document.createElement('div');
+  row.className = 'tn-row';
+  if (type === 'goal' && color) row.style.cssText = 'border-color:' + color + ';';
+
+  if (type !== 'kr') {
+    var tog = document.createElement('span');
+    tog.className = 'tn-toggle';
+    tog.textContent = '▶';
+    row.appendChild(tog);
+  }
+
+  var codeEl = document.createElement('span');
+  codeEl.className = 'tn-code';
+  if (color && type !== 'kr') codeEl.style.color = color;
+  codeEl.textContent = code;
+  row.appendChild(codeEl);
+
+  var labelEl = document.createElement('span');
+  labelEl.className = 'tn-label';
+  labelEl.textContent = label;
+  row.appendChild(labelEl);
+
+  wrap.appendChild(row);
+
+  if (type !== 'kr') {
+    var children = document.createElement('div');
+    children.className = 'tn-children';
+
+    if (type === 'goal' && objs) {
+      objs.forEach(function(o) {
+        children.appendChild(mkNode('obj', {code: o.code, label: o.label, color: color, teams: o.teams}));
+      });
+    } else if (type === 'obj' && teams) {
+      teams.forEach(function(t) {
+        children.appendChild(mkNode('team', {code: t.tc, label: t.name, color: t.color, krs: t.krs}));
+      });
+    } else if (type === 'team' && krs) {
+      krs.forEach(function(k) {
+        children.appendChild(mkNode('kr', {code: k.code, label: k.txt, color: color}));
+      });
+    }
+
+    wrap.appendChild(children);
+
+    row.addEventListener('click', function() {
+      wrap.classList.toggle('tn-open');
+      children.classList.toggle('hidden');
+    });
+  }
+
+  return wrap;
+}
+
+function buildTree() {
+  var canvas = document.getElementById('sandbox-canvas');
+  if (!canvas) return;
+  canvas.innerHTML = '';
+  GOALS.forEach(function(g) {
+    var node = mkNode('goal', {code: g.code, label: g.label, color: g.color, objs: g.objs});
+    if (g.id !== 'g1') {
+      node.classList.remove('tn-open');
+      var ch = node.querySelector('.tn-children');
+      if (ch) ch.classList.add('hidden');
+    }
+    canvas.appendChild(node);
+  });
+}
+
+/* ── ZOOM / PAN ── */
+var sbScale = 1, sbX = 0, sbY = 0, sbDrag = false, sbLast = {x:0,y:0};
+
+function sbApply() {
+  var c = document.getElementById('sandbox-canvas');
+  if (c) c.style.transform = 'translate(' + sbX + 'px,' + sbY + 'px) scale(' + sbScale + ')';
+  var lbl = document.getElementById('sbZoomLabel');
+  if (lbl) lbl.textContent = Math.round(sbScale * 100) + '%';
+}
+
+function sbZoom(delta) {
+  sbScale = Math.min(2.5, Math.max(0.2, sbScale + delta));
+  sbApply();
+}
+
+function sbReset() {
+  sbScale = 1; sbX = 0; sbY = 0; sbApply();
+}
+
+function initSandbox() {
+  var vp = document.getElementById('sandbox');
+  if (!vp) return;
+
+  vp.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    sbZoom(e.deltaY < 0 ? 0.08 : -0.08);
+  }, {passive: false});
+
+  vp.addEventListener('mousedown', function(e) {
+    if (e.target.closest && e.target.closest('.tn-row') && e.target.closest('.tn-kr')) return;
+    sbDrag = true;
+    vp.classList.add('dragging');
+    sbLast = {x: e.clientX, y: e.clientY};
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    if (!sbDrag) return;
+    sbX += e.clientX - sbLast.x;
+    sbY += e.clientY - sbLast.y;
+    sbLast = {x: e.clientX, y: e.clientY};
+    sbApply();
+  });
+
+  document.addEventListener('mouseup', function() {
+    if (sbDrag) {
+      sbDrag = false;
+      var v = document.getElementById('sandbox');
+      if (v) v.classList.remove('dragging');
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function() { buildTree(); initSandbox(); });
+
 </script>
 </body>
 </html>
