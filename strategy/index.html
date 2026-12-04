@@ -134,7 +134,8 @@ html:has(.vp5) { scroll-behavior: smooth; }
 .vp5 .vp5-display, .vp5 .vp5-h1, .vp5 .vp5-h2, .vp5 .vp5-h3xl, .vp5 .vp5-giant, .vp5 .vp5-sub, .vp5 .vp5-num { font-family: var(--vp5-display); font-weight: 400; letter-spacing: 0; }
 .vp5 .vp5-giant { font-size: 140px; line-height: .95; }
 .vp5.vp5 .vp5-handtitle { font-family: var(--vp5-hand-font); font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.2; }
-/* La Hand no trae números ni ² + & - : dentro de un título en Hand, esos trozos van en <span class="vp5-bk"> (Bookman) */
+/* Regla: la Hand no trae números ni ² + & -. Un título que los tenga va COMPLETO en Bookman (sin .vp5-handtitle).
+   .vp5-bk queda solo como respaldo para una palabra suelta. */
 .vp5.vp5 .vp5-bk { font-family: var(--vp5-display); font-weight: 400; font-size: .86em; letter-spacing: 0; }
 /* La Hand es toda en mayúsculas y se ve más chica que la Bookman: se compensa con +18 % */
 .vp5.vp5 .vp5-handtitle.vp5-h3xl { font-size: 70px; line-height: 1.2; }
@@ -253,22 +254,22 @@ html:has(.vp5) { scroll-behavior: smooth; }
 <!-- ===== 01-hero · Hero · Our dream ===== -->
 <style>
 .vp5 .f01 { padding-top: 120px; padding-bottom: 90px; }
-.vp5 .f01__title-wrap { position: relative; display: inline-block; margin-top: 22px; }
-.vp5 .f01__title { font-size: 184px; line-height: 1.05; }
-.vp5 .f01__trazo { width: 96%; margin: 10px 0 0 1%; }
-.vp5 .f01__ast { width: 84px; top: -70px; right: 2%; transform: rotate(14deg); }
-.vp5 .f01__desc { margin-top: 56px; max-width: 900px; }
+.vp5 .f01__title-wrap { position: relative; display: table; margin-top: 22px; }
+.vp5 .f01__title { font-size: 120px; line-height: 1.05; }
+.vp5 .f01__trazo { width: 0; min-width: 100%; margin: 6px 0 0 0; }
+.vp5 .f01__ast { width: 72px; top: -34px; right: -86px; transform: rotate(14deg); }
+.vp5 .f01__desc { margin-top: 40px; max-width: 900px; }
 .vp5 .f01__desc .vp5-big { font-size: 30px; line-height: 1.4; }
 @media (max-width: 1024px) {
   .vp5 .f01 { padding-top: 96px; padding-bottom: 76px; }
-  .vp5 .f01__title { font-size: 128px; }
-  .vp5 .f01__ast { width: 64px; top: -58px; right: 2%; }
+  .vp5 .f01__title { font-size: 96px; }
+  .vp5 .f01__ast { width: 60px; top: -28px; right: -70px; }
   .vp5 .f01__desc .vp5-big { font-size: 25px; }
 }
 @media (max-width: 767px) {
   .vp5 .f01 { padding-top: 70px; padding-bottom: 60px; }
-  .vp5 .f01__title { font-size: 84px; }
-  .vp5 .f01__ast { width: 46px; top: -6px; right: 0; }
+  .vp5 .f01__title { font-size: 64px; }
+  .vp5 .f01__ast { width: 40px; top: -44px; right: 0; }
   .vp5 .f01__desc { margin-top: 36px; }
   .vp5 .f01__desc .vp5-big { font-size: 20px; }
 }
@@ -277,9 +278,9 @@ html:has(.vp5) { scroll-behavior: smooth; }
 <section class="vp5-fold f01" aria-labelledby="f01-title">
   <div class="vp5-wrap">
     <span class="vp5-pill vp5-pill--negro">Estrategia a 5 años</span>
-    <img class="vp5-hand f01__ast" src="https://velezreyesmas.com/wp-content/uploads/2026/10/Asset-3.png" alt="" aria-hidden="true">
     <div class="f01__title-wrap">
       <h1 id="f01-title" class="vp5-handtitle f01__title">Nuestro sueño</h1>
+      <img class="vp5-hand f01__ast" src="https://velezreyesmas.com/wp-content/uploads/2026/10/Asset-3.png" alt="" aria-hidden="true">
       <img class="vp5-hand-line f01__trazo" src="https://velezreyesmas.com/wp-content/uploads/2026/10/Asset-6-scaled.png" alt="" aria-hidden="true" width="2560" height="177">
     </div>
     <div class="f01__desc">
@@ -326,7 +327,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
       <li><a class="f02__link" href="#vp5-areas">Dos áreas</a></li>
       <li><a class="f02__link" href="#vp5-needles">Tres agujas</a></li>
       <li><a class="f02__link" href="#vp5-education"><span class="vp5-dot vp5-dot--verde" aria-hidden="true"></span>Educación y Tecnología</a></li>
-      <li><a class="f02__link" href="#vp5-public"><span class="vp5-dot vp5-dot--morado" aria-hidden="true"></span>Liderazgo Público</a></li>
+      <li><a class="f02__link" href="#vp5-public"><span class="vp5-dot vp5-dot--morado" aria-hidden="true"></span>Liderazgo Público e Innovación</a></li>
       <li><a class="f02__link" href="#vp5-pledge">Giving Pledge</a></li>
     </ul>
   </div>
@@ -447,7 +448,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
         <h2 id="f03-title" class="vp5-display f03__sub">Un futuro en el que las circunstancias de tu nacimiento no determinen las oportunidades que tienes ni la vida que puedes construir.</h2>
       </div>
       <div class="vp5-col f03__head-r">
-        <p class="vp5-lead">Hoy, saber dónde nació un niño o una niña en América Latina, quiénes son sus padres y cuánto ganan nos permite predecir, con una <strong>precisión inquietante</strong>, cuánto ganará en su vida adulta.</p>
+        <p class="vp5-lead">Hoy, saber dónde nació un niño o una niña en América Latina, quiénes son sus padres y cuánto ganan nos permite predecir, con una <strong>precisión inquietante</strong>, las oportunidades que tendrá en su vida adulta.</p>
         <p class="vp5-p vp5-muted">Los estadísticos miden este poder predictivo con un número llamado R². Cuando es alto, las circunstancias de nacimiento determinan en gran medida el futuro de una persona. Cuando llega a cero, dejan de hacerlo.</p>
       </div>
     </div>
@@ -602,7 +603,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
         <span class="vp5-trazo vp5-trazo--verde f04__trazo" aria-hidden="true"></span>
       </div>
       <div class="vp5-col f04__head-r">
-        <p class="vp5-lead">Las oportunidades se definen en dos lugares: <strong>lo que aprenden los jóvenes y lo que entregan los gobiernos.</strong> Nuestra ambición es aprovechar la IA para transformar ambos, ampliar el acceso a oportunidades y liberar el potencial humano en toda América Latina.</p>
+        <p class="vp5-lead">Las oportunidades se definen en dos lugares: <strong>lo que aprenden los jóvenes y lo que entregan los gobiernos.</strong> Nuestra ambición es aprovechar la IA para transformar ambos, ampliar el acceso a oportunidades y multiplicar el potencial humano en toda América Latina.</p>
       </div>
     </div>
 
@@ -614,7 +615,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
         <a class="vp5-btn vp5-btn--negro" href="#vp5-education">Ver más <span class="vp5-btn__arrow" aria-hidden="true">↓</span></a>
       </article>
       <article class="vp5-card vp5-card--morado f04__area" aria-labelledby="f04-pub">
-        <h3 id="f04-pub" class="vp5-h2">Liderazgo e Innovación Pública</h3>
+        <h3 id="f04-pub" class="vp5-h2">Liderazgo Público e Innovación</h3>
         <p class="vp5-p">Damos a los líderes públicos las herramientas y capacidades para aprovechar la IA, para que los gobiernos lleguen a más personas, presten mejores servicios y usen mejor los recursos públicos. Esto incluye <strong>Democracia+</strong>, una iniciativa conjunta de VélezReyes+ y RenovaBR que fortalece el liderazgo político en todo el espectro ideológico.</p>
         <a class="vp5-btn vp5-btn--crema" href="#vp5-public">Ver más <span class="vp5-btn__arrow" aria-hidden="true">↓</span></a>
       </article>
@@ -675,11 +676,11 @@ html:has(.vp5) { scroll-behavior: smooth; }
 
     <div class="vp5-row f05__head">
       <div class="vp5-col f05__head-l">
-        <h2 id="f05-title" class="vp5-h3xl vp5-handtitle">Tres agujas para mover a <span class="vp5-bk">2031</span></h2>
+        <h2 id="f05-title" class="vp5-h3xl">Tres agujas para mover a 2031</h2>
         <img class="vp5-hand-line f05__trazo" src="https://velezreyesmas.com/wp-content/uploads/2026/10/Asset-4-scaled.png" alt="" aria-hidden="true" width="2560" height="92">
       </div>
       <div class="vp5-col f05__head-r">
-        <p class="vp5-p">Piensa en las agujas del tablero de un carro. Cada una representa algo importante para el desempeño del vehículo y te da una idea clara de cómo van las cosas. Nuestras tres agujas representan las tres dimensiones de cambio que más le importan a nuestra misión. Cada una está ligada a una ambición medible que nos ayuda a seguir nuestro avance hacia nuestro norte: <strong class="vp5-nowrap">R² = 0</strong>.</p>
+        <p class="vp5-p">Piensa en las agujas del tablero de un carro. Cada una representa algo importante para el desempeño del vehículo y te da una idea clara de cómo van las cosas. Nuestras tres agujas representan las tres dimensiones de cambio que más le importan a nuestra misión. Cada una está ligada a una ambición medible que nos ayuda a avanzar hacia nuestro norte: <strong class="vp5-nowrap">R² = 0</strong>.</p>
       </div>
     </div>
 
@@ -694,13 +695,13 @@ html:has(.vp5) { scroll-behavior: smooth; }
         <p class="vp5-eyebrow f05__label">Aguja 2</p>
         <h3 id="f05-n2" class="vp5-display f05__title">Qué entrega el Estado y cómo lo hace</h3>
         <p class="f05__big vp5-ring" aria-hidden="true"><img class="vp5-draw" src="https://velezreyesmas.com/wp-content/uploads/2022/05/pvr_hand_sign_roxo_02.png" alt=""><span>25</span></p>
-        <p class="f05__txt"><strong>25</strong> servicios o políticas públicas que llegan a más personas, las atienden mejor o cuestan menos, y que en conjunto cubren a <strong>100 millones</strong> de personas a escala nacional en cada país prioritario.</p>
+        <p class="f05__txt"><strong>25</strong> servicios o políticas públicas que llegan a más personas, las atienden mejor o cuestan menos, y que en conjunto impactan a <strong>100 millones</strong> de personas, con el compromiso de trabajar a nivel nacional en cada país prioritario.</p>
       </article>
       <article class="f05__col" aria-labelledby="f05-n3">
         <p class="vp5-eyebrow f05__label">Aguja 3</p>
         <h3 id="f05-n3" class="vp5-display f05__title">Quién da forma al Estado</h3>
         <p class="f05__big vp5-ring" aria-hidden="true"><img class="vp5-draw" src="https://velezreyesmas.com/wp-content/uploads/2022/05/pvr_hand_sign_roxo_02.png" alt=""><span>1200</span></p>
-        <p class="f05__txt"><strong>1200</strong> egresados de Democracia+ en cargos de elección popular, y políticos que, de forma medible, son mejores que sus pares, en todo el espectro político.</p>
+        <p class="f05__txt"><strong>1200</strong> egresados de Democracia+ electos a cargos de elección popular, y políticos que, de forma medible, son mejores que sus pares, en todo el espectro político.</p>
       </article>
     </div>
 
@@ -776,7 +777,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
         <h2 id="f06-title" class="vp5-h3xl vp5-handtitle">Sistemas educativos más fuertes para la era de la IA</h2>
         <span class="vp5-trazo vp5-trazo--verde f06__trazo" aria-hidden="true"></span>
         <p class="vp5-eyebrow">Visión</p>
-        <p class="vp5-lead">Escuelas, universidades, gobiernos y empresas que no dejan de aprender y adaptarse, para que cada joven aprenda más y tenga una oportunidad real de una vida mejor, desde la primera infancia hasta la educación superior.</p>
+        <p class="vp5-lead">Escuelas, universidades, gobiernos y empresas que no dejan de aprender y adaptarse, para que cada niño, niña o joven aprenda más y tenga una oportunidad real de una vida mejor, desde la primera infancia hasta la educación superior.</p>
         <!-- FOTO · Educación 1600×1200 (B/N). Reemplazar por: style="--img:url('URL')" y quitar is-placeholder -->
         <div class="vp5-photo is-placeholder f06__photo" data-label="Foto · Educación" aria-hidden="true"></div>
       </div>
@@ -807,13 +808,13 @@ html:has(.vp5) { scroll-behavior: smooth; }
           </div>
           <div class="vp5-card vp5-card--crema-2">
             <p class="vp5-eyebrow">Más allá de cada proyecto</p>
-            <p class="vp5-p">También trabajamos en lo que permite que las buenas ideas perduren: una visión clara de lo que los jóvenes necesitan aprender en la era de la IA, los sistemas que ayudan a las escuelas a adoptar y mantener lo que funciona (compras públicas, datos interoperables, estándares de aprendizaje, conectividad) y el talento tech como una ruta para que los jóvenes salgan de la pobreza.</p>
+            <p class="vp5-p">También trabajamos en lo que permite que las buenas ideas perduren: una visión clara sobre qué necesitan aprender los jóvenes en la era de la IA, los sistemas que ayudan a las escuelas a adoptar y mantener aquello que funciona (compras públicas, datos interoperables, estándares de aprendizaje, conectividad) y el talento tech como una ruta para que los jóvenes salgan de la pobreza.</p>
           </div>
         </div>
 
         <div class="vp5-card vp5-card--negro f06__needle">
-          <p class="vp5-eyebrow t-verde">La aguja que mueve</p>
-          <p class="vp5-sub"><span class="t-verde">5 millones</span> de estudiantes aprendiendo más de forma medible, y <span class="t-verde">25&#8239;000</span> jóvenes ganando más, a 2031.</p>
+          <p class="vp5-eyebrow t-verde">La aguja que buscamos mover</p>
+          <p class="vp5-sub">Que <span class="t-verde">5 millones</span> de estudiantes aprendan más de forma medible y que <span class="t-verde">25&#8239;000</span> jóvenes ganen más, entre 2027 y 2031.</p>
         </div>
       </div>
 
@@ -881,11 +882,11 @@ html:has(.vp5) { scroll-behavior: smooth; }
     <div class="vp5-row">
 
       <div class="vp5-col f07__side">
-        <span class="vp5-pill vp5-pill--morado">Liderazgo e Innovación Pública</span>
-        <h2 id="f07-title" class="vp5-h3xl vp5-handtitle">La IA al servicio de <span class="vp5-bk vp5-nowrap">R² = 0</span> dentro del gobierno</h2>
+        <span class="vp5-pill vp5-pill--morado">Liderazgo Público e Innovación</span>
+        <h2 id="f07-title" class="vp5-h3xl">La IA al servicio de <span class="vp5-nowrap">R² = 0</span> dentro del gobierno</h2>
         <div class="f07__marks"><img class="vp5-hand-line f07__trazo" src="https://velezreyesmas.com/wp-content/uploads/2025/10/purple-highlight.png" alt="" aria-hidden="true" width="962" height="81"><img class="f07__arrow" src="https://velezreyesmas.com/wp-content/uploads/2022/06/pvr_hand_sign_05-1.png" alt="" aria-hidden="true" width="752" height="618"></div>
         <p class="vp5-eyebrow">Visión</p>
-        <p class="vp5-lead">Gobiernos democráticos que usan la IA para llegar a más personas con mejores servicios, gastar menos y tomar mejores decisiones, y así abrir el acceso a oportunidades a gran escala.</p>
+        <p class="vp5-lead">Gobiernos democráticos que usan la IA para llegar a más personas con mejores servicios, ser más eficientes y tomar mejores decisiones, y así mejorar el acceso a oportunidades a gran escala.</p>
         <!-- FOTO · Liderazgo público 1600×1200 (B/N). Reemplazar por: style="--img:url('URL')" y quitar is-placeholder -->
         <div class="vp5-photo is-placeholder f07__photo" data-label="Foto · Liderazgo público" aria-hidden="true"></div>
       </div>
@@ -898,19 +899,19 @@ html:has(.vp5) { scroll-behavior: smooth; }
 
         <div class="vp5-card vp5-card--crema-2">
           <p class="vp5-eyebrow">Nuestro rol</p>
-          <p class="vp5-big">Respaldamos a quienes dirigen el Estado con habilidades, recursos y herramientas, y <strong>asumimos los riesgos que un gobierno no puede asumir,</strong> para que lo que funciona se convierta en política pública y trascienda a cualquier administración.</p>
+          <p class="vp5-big">Respaldamos a quienes dirigen el Estado con habilidades, recursos, tecnología y herramientas, y <strong>asumimos los riesgos que un gobierno no puede asumir,</strong> para que lo que funciona se convierta en política pública y trascienda a cualquier administración.</p>
         </div>
 
         <div class="vp5-card vp5-card--morado f07__bet">
           <p class="vp5-eyebrow">Nuestra gran apuesta</p>
           <h3 class="vp5-sub">Preparar a personas capaces en cargos públicos decisivos para usar la IA.</h3>
-          <p class="vp5-p">Fortalecemos sus habilidades y la alfabetización en IA de sus equipos, ponemos talento técnico a su lado y ayudamos a construir las herramientas de IA que necesitan. Trabajamos con <strong>políticos, funcionarios de designación política y altos funcionarios</strong>, en todos los niveles de gobierno: el <strong>nacional</strong>, para las políticas y la infraestructura de datos, y el <strong>regional y municipal</strong>, para los servicios que cambian la vida de las personas.</p>
+          <p class="vp5-p">Fortalecemos sus habilidades y la alfabetización en IA de sus equipos, ponemos talento técnico a su lado y ayudamos a construir las herramientas de IA que necesitan. Trabajamos con <strong>políticos, funcionarios de designación política y funcionarios públicos de rango alto o medio</strong>, en todos los niveles de gobierno: el <strong>nacional</strong>, para las políticas y la infraestructura de datos, y el <strong>regional y municipal</strong>, para los servicios que cambian la vida de las personas.</p>
                   </div>
 
         <div class="f07__duo f07__duo--one">
           <div class="vp5-card vp5-card--crema-2">
             <p class="vp5-eyebrow">Dónde nos enfocamos</p>
-            <p class="vp5-p">Ayudamos a que los gobiernos se vuelvan nativos en IA, con salvaguardas democráticas, y presten mejores servicios a menor costo, e invertimos en la infraestructura pública de datos y digital que lo hace posible.</p>
+            <p class="vp5-p">Ayudamos a que los gobiernos se vuelvan nativos en IA, con salvaguardas democráticas, y presten mejores servicios a más gente y a menor costo, e invertimos en la infraestructura pública de datos y digital que lo hace posible.</p>
           </div>
         </div>
 
@@ -923,8 +924,8 @@ html:has(.vp5) { scroll-behavior: smooth; }
         </div>
 
         <div class="vp5-card f07__needle">
-          <p class="vp5-eyebrow">Las agujas que mueve</p>
-          <p class="vp5-sub"><strong class="f07__fig">25</strong> servicios o políticas públicas que cubren a <strong class="f07__fig">100 millones</strong> de personas, y <strong class="f07__fig">1200</strong> egresados de Democracia+ en cargos de elección popular, a 2031.</p>
+          <p class="vp5-eyebrow">Las agujas que buscamos mover</p>
+          <p class="vp5-sub">Mejorar <strong class="f07__fig">25</strong> servicios o políticas públicas que impacten a <strong class="f07__fig">100 millones</strong> de personas, y que <strong class="f07__fig">1200</strong> egresados de Democracia+ sean electos a cargos de elección popular entre 2027 y 2031.</p>
         </div>
       </div>
 
