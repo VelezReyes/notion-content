@@ -198,6 +198,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
 .vp5 .vp5-trazo--crema { background-image: var(--vp5-linea-crema-img); aspect-ratio: 2560 / 92; }
 .vp5 .vp5-rule { border: 0; border-top: 1.5px dotted currentColor; opacity: .35; margin: 0; width: 100%; }
 .vp5 .vp5-photo { position: relative; border-radius: var(--vp5-radius); overflow: hidden; background: var(--vp5-crema-2) var(--img, none) center / cover no-repeat; filter: grayscale(1); }
+.vp5 .vp5-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .vp5 .vp5-photo.is-placeholder { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.05) 0 2px, transparent 2px 18px); display: flex; align-items: center; justify-content: center; }
 .vp5 .vp5-photo.is-placeholder::after { content: attr(data-label); font-family: var(--vp5-texto); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(0,0,0,.55); text-align: center; padding: 10px 18px; border: 1.5px dashed rgba(0,0,0,.35); border-radius: 30px; max-width: 80%; }
 .vp5 .vp5-hand { position: absolute; pointer-events: none; z-index: 2; height: auto; }
@@ -249,6 +250,14 @@ html:has(.vp5) { scroll-behavior: smooth; }
 .elementor-widget-html:has(.vp5) { margin:0 !important; padding:0 !important; width:100%; max-width:100%; --widgets-spacing:0px; margin-block-end:0 !important; }
 .elementor-widget-html:has(.vp5) > .elementor-widget-container { margin:0 !important; padding:0 !important; }
 .vp5.vp5 :where(h1, h2, h3, h4) { color: inherit; text-transform: none; letter-spacing: 0; }
+/* Sin bordes laterales: secciones clásicas de Elementor, columnas y tema Hello */
+.elementor-section:has(.vp5) { padding: 0 !important; margin: 0 !important; }
+.elementor-section:has(.vp5) > .elementor-container { max-width: 100% !important; width: 100%; }
+.elementor-column:has(.vp5) > .elementor-widget-wrap,
+.elementor-column:has(.vp5) > .elementor-element-populated { padding: 0 !important; }
+.e-con:has(> .elementor-widget-html .vp5), .e-con:has(> .e-con-inner > .elementor-widget-html .vp5) { --container-max-width: 100%; max-width: 100% !important; }
+body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; margin-left: 0; margin-right: 0; }
+.elementor-widget-html:has(.vp5) + .elementor-widget-html:has(.vp5) { margin-top: 0 !important; }
 
 </style>
 <!-- ===== 01-hero · Hero · Our dream ===== -->
@@ -730,7 +739,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
 .vp5 .f06 > .vp5-wrap > .vp5-row { align-items: flex-start; }
 .vp5 .f06__side { flex: 0 0 40%; gap: 24px; position: sticky; top: calc(var(--vp5-nav-h) + 30px); }
 .vp5 .f06__trazo { width: 70%; }
-.vp5 .f06__photo { aspect-ratio: 4 / 3; margin-top: 10px; }
+.vp5 .f06__photo { aspect-ratio: 3 / 2; margin-top: 10px; }
 .vp5 .f06__main { flex: 1; gap: 24px; }
 .vp5 .f06__role { gap: 14px; }
 .vp5 .f06__bet { padding: 46px; gap: 22px; }
@@ -778,8 +787,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
         <span class="vp5-trazo vp5-trazo--verde f06__trazo" aria-hidden="true"></span>
         <p class="vp5-eyebrow">Visión</p>
         <p class="vp5-lead">Escuelas, universidades, gobiernos y empresas que no dejan de aprender y adaptarse, para que cada niño, niña o joven aprenda más y tenga una oportunidad real de una vida mejor, desde la primera infancia hasta la educación superior.</p>
-        <!-- FOTO · Educación 1600×1200 (B/N). Reemplazar por: style="--img:url('URL')" y quitar is-placeholder -->
-        <div class="vp5-photo is-placeholder f06__photo" data-label="Foto · Educación" aria-hidden="true"></div>
+        <div class="vp5-photo f06__photo"><img src="https://velezreyesmas.com/wp-content/uploads/2026/12/ED-1.png" alt="Estudiante leyendo en un salón de clase" width="900" height="600" loading="lazy" decoding="async"></div>
       </div>
 
       <div class="vp5-col f06__main">
@@ -832,7 +840,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
 .vp5 .f07__marks { display: flex; align-items: flex-start; gap: 20px; }
 .vp5 .f07__trazo { width: 62%; margin-top: 4px; }
 .vp5 .f07__arrow { width: 84px; height: auto; pointer-events: none; transform: rotate(8deg); }
-.vp5 .f07__photo { aspect-ratio: 4 / 3; margin-top: 10px; }
+.vp5 .f07__photo { aspect-ratio: 3 / 2; margin-top: 10px; }
 .vp5 .f07__why { gap: 16px; padding: 40px; }
 .vp5 .f07__why .vp5-sub { font-size: 34px; line-height: 1.32; }
 .vp5 .f07__bet { padding: 46px; gap: 22px; }
@@ -887,8 +895,7 @@ html:has(.vp5) { scroll-behavior: smooth; }
         <div class="f07__marks"><img class="vp5-hand-line f07__trazo" src="https://velezreyesmas.com/wp-content/uploads/2025/10/purple-highlight.png" alt="" aria-hidden="true" width="962" height="81"><img class="f07__arrow" src="https://velezreyesmas.com/wp-content/uploads/2022/06/pvr_hand_sign_05-1.png" alt="" aria-hidden="true" width="752" height="618"></div>
         <p class="vp5-eyebrow">Visión</p>
         <p class="vp5-lead">Gobiernos democráticos que usan la IA para llegar a más personas con mejores servicios, ser más eficientes y tomar mejores decisiones, y así mejorar el acceso a oportunidades a gran escala.</p>
-        <!-- FOTO · Liderazgo público 1600×1200 (B/N). Reemplazar por: style="--img:url('URL')" y quitar is-placeholder -->
-        <div class="vp5-photo is-placeholder f07__photo" data-label="Foto · Liderazgo público" aria-hidden="true"></div>
+        <div class="vp5-photo f07__photo"><img src="https://velezreyesmas.com/wp-content/uploads/2026/12/PL-1.png" alt="Equipo de servidores públicos sonriendo" width="900" height="532" loading="lazy" decoding="async"></div>
       </div>
 
       <div class="vp5-col f07__main">
@@ -937,39 +944,51 @@ html:has(.vp5) { scroll-behavior: smooth; }
 <!-- ===== 08-pledge · Giving Pledge ===== -->
 <style>
 .vp5 .f08 { padding-top: 120px; padding-bottom: 120px; }
-.vp5 .f08__in { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; }
-.vp5 .f08__mark { font-family: var(--vp5-display); font-size: 180px; line-height: .6; height: 40px; color: var(--vp5-amarillo); }
-.vp5 .f08__quote { font-family: var(--vp5-display); font-size: 38px; line-height: 1.3; color: var(--vp5-crema); }
-.vp5 .f08__quote .vp5-hl { color: var(--vp5-negro); }
-.vp5 .f08__by { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.vp5 .f08__zig { width: 180px; height: auto; }
-.vp5 .f08__ast { width: 70px; top: -10px; right: 6%; transform: rotate(-12deg); }
 .vp5 .f08 .vp5-wrap { position: relative; }
-@media (max-width: 767px) { .vp5 .f08__ast { width: 42px; top: -30px; right: 0; } .vp5 .f08__zig { width: 130px; } }
-@media (max-width: 1024px) { .vp5 .f08__quote { font-size: 32px; } .vp5 .f08 { padding-top: 100px; padding-bottom: 100px; } }
+.vp5 .f08__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; margin: 0; }
+.vp5 .f08__photo { aspect-ratio: 3 / 2; }
+.vp5 .f08__txt { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+.vp5 .f08__mark { font-family: var(--vp5-display); font-size: 150px; line-height: .6; height: 34px; color: var(--vp5-amarillo); }
+.vp5 .f08__quote { font-family: var(--vp5-display); font-size: 34px; line-height: 1.3; color: var(--vp5-crema); }
+.vp5 .f08__quote .vp5-hl { color: var(--vp5-negro); }
+.vp5 .f08__by { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.vp5 .f08__zig { width: 170px; height: auto; }
+.vp5 .f08__ast { width: 70px; top: -40px; right: 0; transform: rotate(-12deg); }
+@media (max-width: 1024px) {
+  .vp5 .f08 { padding-top: 100px; padding-bottom: 100px; }
+  .vp5 .f08__grid { grid-template-columns: 1fr; gap: 44px; }
+  .vp5 .f08__photo { max-width: 640px; }
+  .vp5 .f08__quote { font-size: 30px; }
+}
 @media (max-width: 767px) {
   .vp5 .f08 { padding-top: 70px; padding-bottom: 70px; }
-  .vp5 .f08__mark { font-size: 120px; height: 28px; }
-  .vp5 .f08__quote { font-size: 23px; }
-  .vp5 .f08__in { gap: 26px; }
+  .vp5 .f08__grid { gap: 32px; }
+  .vp5 .f08__mark { font-size: 110px; height: 24px; }
+  .vp5 .f08__quote { font-size: 22px; }
+  .vp5 .f08__txt { gap: 22px; }
+  .vp5 .f08__ast { width: 42px; top: -34px; }
+  .vp5 .f08__zig { width: 130px; }
 }
 </style>
 <div class="vp5">
 <section id="vp5-pledge" class="vp5-fold vp5-fold--negro f08" aria-label="Carta Giving Pledge">
   <div class="vp5-wrap">
   <img class="vp5-hand f08__ast" src="https://velezreyesmas.com/wp-content/uploads/2024/05/pvr_hand_sign_amarelo-07-e1695225051536.png" alt="" aria-hidden="true">
-  <figure class="f08__in">
-    <span class="f08__mark" aria-hidden="true">“</span>
-    <blockquote class="f08__quote">
-      <p>Somos increíblemente afortunados. Nuestras familias siempre nos dieron oportunidades que muchos otros nunca han tenido. De ellas heredamos un profundo sentido de responsabilidad social, basado en la convicción de que <span class="vp5-hl">el sentido de la vida está en contribuir a mejorar la calidad de vida de los demás.</span> Ese es el espíritu que ha guiado nuestro camino.</p>
-    </blockquote>
-    <figcaption class="f08__by">
-      <img class="f08__zig" src="https://velezreyesmas.com/wp-content/uploads/2022/04/pvr_hand_sign_amarelo_04.png" alt="" aria-hidden="true" width="723" height="60">
-      <span class="vp5-eyebrow t-crema">David Vélez y Mariel Reyes · Carta Giving Pledge</span>
-    </figcaption>
-    <!-- BOTÓN opcional a la carta completa (poner la URL):
-    <a class="vp5-btn vp5-btn--crema" href="URL-DE-LA-CARTA">Leer la carta <span class="vp5-btn__arrow" aria-hidden="true">→</span></a>
-    -->
+  <figure class="f08__grid">
+    <div class="vp5-photo f08__photo"><img src="https://velezreyesmas.com/wp-content/uploads/2026/12/DM.png" alt="David Vélez y Mariel Reyes" width="1013" height="675" loading="lazy" decoding="async"></div>
+    <div class="f08__txt">
+      <span class="f08__mark" aria-hidden="true">“</span>
+      <blockquote class="f08__quote">
+        <p>Somos increíblemente afortunados. Nuestras familias siempre nos dieron oportunidades que muchos otros nunca han tenido. De ellas heredamos un profundo sentido de responsabilidad social, basado en la convicción de que <span class="vp5-hl">el sentido de la vida está en contribuir a mejorar la calidad de vida de los demás.</span> Ese es el espíritu que ha guiado nuestro camino.</p>
+      </blockquote>
+      <figcaption class="f08__by">
+        <img class="f08__zig" src="https://velezreyesmas.com/wp-content/uploads/2022/04/pvr_hand_sign_amarelo_04.png" alt="" aria-hidden="true" width="723" height="60">
+        <span class="vp5-eyebrow t-crema">David Vélez y Mariel Reyes · Carta Giving Pledge</span>
+      </figcaption>
+      <!-- BOTÓN opcional a la carta completa (poner la URL):
+      <a class="vp5-btn vp5-btn--crema" href="URL-DE-LA-CARTA">Leer la carta <span class="vp5-btn__arrow" aria-hidden="true">→</span></a>
+      -->
+    </div>
   </figure>
   </div>
 </section>
