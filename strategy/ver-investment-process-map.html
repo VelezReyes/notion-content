@@ -383,6 +383,7 @@ const store = { get(k, d){ try{ const v = localStorage.getItem('verinvmap:'+k); 
 
 const TPLURL = {
   'Organization Concept Note':['https://drive.google.com/file/d/1aJ0S7OzQFIQBxU-cMs6tf0mfdFAm8225/view?usp=sharing','fillable PDF'],
+  'Organization Concept Note · Chocó':['https://drive.google.com/file/d/1GVaYThZzJu5jWsCjiIdUb5I8rh3nMT3b/view?usp=sharing','fillable PDF, Chocó opportunities'],
   'Investment One-Pager':['https://docs.google.com/document/d/1155NACVmlDwJoN6Qv4lhELlwB30RgtBf/edit?usp=sharing','Word · make a copy'],
   'Full Investment Memo':['https://docs.google.com/document/d/1J48fLHf-afjBnonpU6aJ5GL5en6DXIb5/edit?usp=sharing','Word · make a copy'],
   'Follow-up Report':['https://drive.google.com/file/d/1ZEgm9WAOw-wE7uxi4GhldxNuSHWsiIw4/view?usp=sharing','fillable PDF'],
@@ -391,7 +392,7 @@ const tplChip = n => TPLURL[n] ? `<a class="tpl tpl-dl" href="${TPLURL[n][0]}" t
 const PH = [
   {name:'Screening', short:'Materials, first conversations and a concept note from the organization.', time:'~2 weeks',
    lead:'We review the organization’s public and private materials, hold initial conversations and ask the organization for a concept note: its own proposal, in our template.',
-   steps:['Review public and private materials','Hold initial conversations','Ask the organization for a concept note'], team:['Area Lead','Area Team'], ext:['Organization'], tpl:'Organization Concept Note'},
+   steps:['Review public and private materials','Hold initial conversations','Ask the organization for a concept note'], team:['Area Lead','Area Team'], ext:['Organization'], tpl:'Organization Concept Note', tpl2:'Organization Concept Note · Chocó'},
   {name:'Concept note', short:'ver+ writes its One-Pager; two reviewers; the CRM decides.', time:'~3 weeks', dp:1,
    lead:'The area team writes ver+’s own view in the Investment One-Pager. Two reviewers get it at least 24 hours before the Concept Review Meeting, where the Area Lead, the CEO and the reviewers decide.',
    steps:['Prepare the Investment One-Pager','Assign two reviewers','Share the One-Pager at least 24 hours before the CRM','Hold the Concept Review Meeting','Share the CRM minutes and notes with participants'], team:['Area Lead','Area Team','Reviewers','CEO','KMD (as relevant)'], ext:[], tpl:'Investment One-Pager',
@@ -417,7 +418,7 @@ function drawPhase(){
   document.getElementById('pdet').innerHTML = `<div><span class="eyebrow">Stage ${String(phI+1).padStart(2,'0')}${p.dp?' · decision point '+p.dp:''}</span><h4>${p.name}</h4><p class="lead">${p.lead}</p><ol>${p.steps.map(s=>`<li>${s}</li>`).join('')}</ol>${p.dec?`<div class="pdec" style="margin-top:12px"><b>Decision:</b> ${p.dec}</div>`:''}</div>
     <div class="pside"><div><div class="k">ver+ team</div><div class="who">${p.team.map(t=>`<span class="team">${t}</span>`).join('')}</div></div>
     ${p.ext.length?`<div><div class="k">Outside the team</div><div class="who">${p.ext.map(t=>`<span class="ext">${t}</span>`).join('')}</div></div>`:''}
-    <div><div class="k">Template</div>${p.tpl?tplChip(p.tpl):'<span class="muted" style="font-size:13px">None at this stage</span>'}</div>
+    <div><div class="k">Template</div>${p.tpl?tplChip(p.tpl):'<span class="muted" style="font-size:13px">None at this stage</span>'}${p.tpl2?'<div style="margin-top:6px">'+tplChip(p.tpl2)+'</div>':''}</div>
     <div><div class="k">Typical time</div><span style="font-size:13px">${p.time}</span></div></div>`;
   const btn = document.querySelector('#pmap .ph[aria-pressed="true"]'); if(btn && btn.scrollIntoView) btn.scrollIntoView({block:'nearest',inline:'nearest'});
 }
