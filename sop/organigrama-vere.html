@@ -102,7 +102,7 @@
 
   #canvas{
     position:relative;
-    width:1620px;
+    width:1810px;
     height:580px;
     user-select:none;
   }
@@ -184,7 +184,7 @@
   <div id="viewport">
     <div id="stage">
       <div id="canvas">
-        <svg class="links" id="linksSvg" width="1620" height="580"></svg>
+        <svg class="links" id="linksSvg" width="1810" height="580"></svg>
 
         <div class="title-pill">2026 VERE team</div>
 
@@ -202,8 +202,8 @@
 <script>
 // ---------- data ----------
 const nodes = {
-  principals: {x:710, y:90,  w:200, h:56, cat:'olive', role:'Principals', name:'David & Mariel'},
-  ceo:        {x:60,  y:230, w:1500,h:52, cat:'olive', role:'CEO', name:'Raquel Fernandez', size:'big'},
+  principals: {x:805, y:90,  w:200, h:56, cat:'olive', role:'Principals', name:'David & Mariel'},
+  ceo:        {x:60,  y:230, w:1690,h:52, cat:'olive', role:'CEO', name:'Raquel Fernandez', size:'big'},
 
   /* direct reports to CEO — gray/Transverse groups first, then olive/Vere-only */
   cristina:  {x:60,  y:340, w:200, h:64, cat:'gray',  role:'Director of People and Staff', name:'Cristina', size:'small'},
@@ -212,8 +212,9 @@ const nodes = {
   alejandro: {x:630, y:340, w:140, h:64, cat:'gray',  role:'Attorney', name:'Alejandro'},
   marcela:   {x:790, y:340, w:170, h:64, cat:'olive', role:'Property Manager', name:'Marcela'},
   patricia:  {x:980, y:340, w:170, h:64, cat:'olive', role:'Property Manager USA', name:'Patricia Marcos'},
-  marcia:    {x:1170, y:340, w:170, h:64, cat:'olive', role:'Family Assistant', name:'Marcia'},
-  eduardo:   {x:1360,y:340, w:200, h:64, cat:'olive', role:'Investment Director', name:'Eduardo', size:'small'},
+  marlene:   {x:1170, y:340, w:170, h:64, cat:'olive', role:"Mariel's Executive Assistant", name:'Marlene Krasko'},
+  marcia:    {x:1360, y:340, w:170, h:64, cat:'olive', role:'Family Assistant', name:'Marcia'},
+  eduardo:   {x:1550,y:340, w:200, h:64, cat:'olive', role:'Investment Director', name:'Eduardo', size:'small'},
 
   /* Finance team, under Oswaldo */
   gabriela: {x:205, y:460, w:150, h:55, cat:'olive', role:'Accountant', name:'Gabriela'},
@@ -259,7 +260,7 @@ function line(d, cls){
 // solid tree links
 line(elbowV(anchor('principals','bottom'), anchor('ceo','top')), 'solid');
 
-['cristina','oswaldo','soraya','alejandro','marcela','patricia','marcia','eduardo']
+['cristina','oswaldo','soraya','alejandro','marcela','patricia','marlene','marcia','eduardo']
   .forEach(id=>{ const n=nodes[id]; const frac=(n.x+n.w/2-nodes.ceo.x)/nodes.ceo.w; line(elbowV(anchor('ceo','bottom',frac), anchor(id,'top')), 'solid'); });
 
 line(elbowV(anchor('oswaldo','bottom',0.25), anchor('gabriela','top')), 'solid');
@@ -268,7 +269,7 @@ line(elbowV(anchor('oswaldo','bottom',0.75), anchor('francine','top')), 'solid')
 // ---------- pan & zoom ----------
 const viewport = document.getElementById('viewport');
 const stage = document.getElementById('stage');
-const CANVAS_W = 1620, CANVAS_H = 580;
+const CANVAS_W = 1810, CANVAS_H = 580;
 let scale = 1, tx = 0, ty = 0;
 
 function apply(){ stage.style.transform = `translate(${tx}px,${ty}px) scale(${scale})`; }
