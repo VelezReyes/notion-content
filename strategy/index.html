@@ -209,6 +209,16 @@ html:has(.vp5) { scroll-behavior: smooth; }
 .vp5 .vp5-ring > span { position: relative; z-index: 1; }
 .vp5 .vp5-draw { transition: clip-path 1.1s cubic-bezier(.6,.1,.2,1); }
 .vp5 .js-anim:not(.is-on) .vp5-draw { clip-path: inset(0 100% 0 0); }
+/* Países prioritarios con bandera */
+.vp5 .vp5-countries { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.vp5 .vp5-countries li { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 30px; background: var(--vp5-blanco); border: 1.5px solid var(--vp5-negro); font-family: var(--vp5-texto); font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--vp5-negro); white-space: nowrap; }
+.vp5 .vp5-flag { width: 30px; height: 20px; flex: 0 0 30px; display: block; }
+.vp5 .vp5-countries--dark li { background: transparent; border-color: rgba(243,241,231,.4); color: var(--vp5-crema); }
+.vp5 .vp5-countries--lg { gap: 12px; }
+.vp5 .vp5-countries--lg li { font-size: 18px; padding: 10px 20px 10px 12px; gap: 12px; }
+.vp5 .vp5-countries--lg .vp5-flag { width: 38px; height: 25px; flex-basis: 38px; }
+.vp5 .vp5-countries--card li { background: var(--vp5-blanco); border-color: rgba(0,0,0,.15); font-size: 15px; }
+@media (max-width: 767px) { .vp5 .vp5-countries { gap: 8px; } .vp5 .vp5-countries li { font-size: 14.5px; padding: 7px 13px 7px 8px; gap: 8px; } .vp5 .vp5-flag { width: 26px; height: 17px; flex-basis: 26px; } }
 .vp5 .vp5-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 1024px) {
@@ -282,6 +292,7 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
   .vp5 .f01__desc { margin-top: 36px; }
   .vp5 .f01__desc .vp5-big { font-size: 20px; }
 }
+.vp5 .f01__where { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
 </style>
 <div class="vp5">
 <section class="vp5-fold f01" aria-labelledby="f01-title">
@@ -294,6 +305,10 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
     </div>
     <div class="f01__desc">
       <p class="vp5-big"><span class="vp5-hl">Dónde nace un niño o una niña no debería definir hasta dónde llega.</span> En los próximos cinco años respaldaremos a las personas y las ideas que usan la IA para hacerlo realidad en América Latina, empezando por Brasil, Colombia, Costa Rica, Perú y Uruguay.</p>
+      <div class="f01__where">
+        <p class="vp5-eyebrow">Empezamos por</p>
+        <ul class="vp5-countries vp5-countries--lg" aria-label="Países prioritarios"><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p16"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p16)"><rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.7" fill="#002776"/><path d="M10.5 9.3 Q15 7.6 19.5 10.6" stroke="#fff" stroke-width="0.9" fill="none"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Brasil</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p17"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p17)"><rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Colombia</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p18"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p18)"><rect width="30" height="20" fill="#002B7F"/><rect y="3.33" width="30" height="13.34" fill="#fff"/><rect y="6.67" width="30" height="6.66" fill="#CE1126"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Costa Rica</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p19"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p19)"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#D91023"/><rect x="20" width="10" height="20" fill="#D91023"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Perú</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p20"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p20)"><rect width="30" height="20" fill="#fff"/><rect y="2.222" width="30" height="2.222" fill="#0038A8"/><rect y="6.666" width="30" height="2.222" fill="#0038A8"/><rect y="11.110" width="30" height="2.222" fill="#0038A8"/><rect y="15.554" width="30" height="2.222" fill="#0038A8"/><rect width="11.1" height="11.1" fill="#fff"/><circle cx="5.55" cy="5.55" r="3" fill="#FCD116" stroke="#7B3F00" stroke-width=".35"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Uruguay</span></li></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -501,7 +516,8 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
     <div class="f03__cards">
       <div class="vp5-card vp5-card--crema">
         <p class="vp5-eyebrow">Dónde</p>
-        <p class="vp5-sub">Brasil, Colombia, Costa Rica, Perú y Uruguay.</p>
+        <ul class="vp5-countries vp5-countries--card" aria-label="Países prioritarios"><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p51"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p51)"><rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.7" fill="#002776"/><path d="M10.5 9.3 Q15 7.6 19.5 10.6" stroke="#fff" stroke-width="0.9" fill="none"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Brasil</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p52"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p52)"><rect width="30" height="10" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Colombia</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p53"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p53)"><rect width="30" height="20" fill="#002B7F"/><rect y="3.33" width="30" height="13.34" fill="#fff"/><rect y="6.67" width="30" height="6.66" fill="#CE1126"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Costa Rica</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p54"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p54)"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#D91023"/><rect x="20" width="10" height="20" fill="#D91023"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Perú</span></li><li><svg class="vp5-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><clipPath id="fc-p55"><rect width="30" height="20" rx="3"/></clipPath><g clip-path="url(#fc-p55)"><rect width="30" height="20" fill="#fff"/><rect y="2.222" width="30" height="2.222" fill="#0038A8"/><rect y="6.666" width="30" height="2.222" fill="#0038A8"/><rect y="11.110" width="30" height="2.222" fill="#0038A8"/><rect y="15.554" width="30" height="2.222" fill="#0038A8"/><rect width="11.1" height="11.1" fill="#fff"/><circle cx="5.55" cy="5.55" r="3" fill="#FCD116" stroke="#7B3F00" stroke-width=".35"/></g><rect x=".5" y=".5" width="29" height="19" rx="2.6" fill="none" stroke="rgba(0,0,0,.18)"/></svg><span>Uruguay</span></li></ul>
+        <p class="vp5-sr">Brasil, Colombia, Costa Rica, Perú y Uruguay.</p>
       </div>
       <div class="vp5-card vp5-card--crema">
         <p class="vp5-eyebrow">Éxito en 2031</p>
@@ -571,21 +587,12 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
 .vp5 .f04__area .vp5-btn { margin-top: auto; align-self: flex-start; }
 .vp5 .f04__ast { width: 70px; top: auto; bottom: 36px; right: 44px; transform: rotate(12deg); }
 .vp5 .f04__num { position: absolute; top: 40px; right: 46px; font-family: var(--vp5-display); font-size: 22px; opacity: .55; }
-.vp5 .f04__how { margin-top: 70px; padding-top: 34px; border-top: 1.5px dotted rgba(0,0,0,.4); }
-.vp5 .f04__how-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.vp5 .f04__how-list { margin-top: 30px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
-.vp5 .f04__how-item { display: flex; flex-direction: column; gap: 12px; padding: 0 28px; border-left: 1.5px dotted rgba(0,0,0,.4); }
-.vp5 .f04__how-item:first-child { padding-left: 0; border-left: 0; }
-.vp5 .f04__how-n { font-family: var(--vp5-display); font-size: 44px; line-height: 1; }
-.vp5 .f04__how-t { font-family: var(--vp5-display); font-size: 25px; line-height: 1.15; }
 @media (max-width: 1024px) {
   .vp5 .f04__head { flex-direction: column; align-items: stretch; }
   .vp5 .f04__head-l { flex: none; }
   .vp5 .f04__areas { grid-template-columns: 1fr; }
   .vp5 .f04__area { min-height: 0; padding: 40px; }
-  .vp5 .f04__how-list { grid-template-columns: 1fr 1fr; row-gap: 34px; }
-  .vp5 .f04__how-item:nth-child(3) { padding-left: 0; border-left: 0; }
-}
+    }
 @media (max-width: 767px) {
   .vp5 .f04__areas { margin-top: 40px; gap: 20px; }
   .vp5 .f04__area { padding: 30px 26px; gap: 18px; }
@@ -595,11 +602,34 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
   .vp5 .f04__ast { width: 70px; top: auto; bottom: 36px; right: 44px; transform: rotate(12deg); }
 .vp5 .f04__num { top: 30px; right: 26px; }
   .vp5 .f04__trazo { width: 80%; }
-  .vp5 .f04__how { margin-top: 50px; }
-  .vp5 .f04__how-list { grid-template-columns: 1fr; row-gap: 26px; }
-  .vp5 .f04__how-item { padding: 0 !important; border-left: 0; padding-top: 22px !important; border-top: 1.5px dotted rgba(0,0,0,.4); }
-  .vp5 .f04__how-item:first-child { border-top: 0; padding-top: 0 !important; }
-  .vp5 .f04__how-n { font-size: 36px; }
+          }
+.vp5 .f04__how { margin-top: 30px; padding: 70px 70px 74px; gap: 0; position: relative; }
+.vp5 .f04__how-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+.vp5 .f04__how-head h3 { font-size: 64px; line-height: 1.1; color: var(--vp5-crema); }
+.vp5 .f04__how-zig { width: 200px; height: auto; margin-top: 10px; }
+.vp5 .f04__how-list { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; row-gap: 0; }
+.vp5 .f04__how-item { display: grid; grid-template-columns: 70px 1fr; align-content: start; column-gap: 20px; row-gap: 12px; padding: 34px 0; border-top: 1.5px dotted rgba(243,241,231,.35); }
+.vp5 .f04__how-n { grid-row: span 2; font-family: var(--vp5-display); font-size: 40px; line-height: 1; color: var(--vp5-crema); opacity: .45; }
+.vp5 .f04__how-t { font-family: var(--vp5-hand-font); font-size: 42px; line-height: 1.1; color: var(--vp5-amarillo); }
+.vp5 .f04__how-item .vp5-p { font-size: 19.5px; color: var(--vp5-crema); }
+.vp5 .f04__dna { margin-top: 10px; padding-top: 34px; border-top: 1.5px dotted rgba(243,241,231,.35); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; color: var(--vp5-crema); }
+.vp5 .f04__how-ast { width: 64px; top: -30px; right: 50px; transform: rotate(-10deg); }
+@media (max-width: 1024px) {
+  .vp5 .f04__how { padding: 54px 44px 56px; }
+  .vp5 .f04__how-head h3 { font-size: 54px; }
+  .vp5 .f04__how-list { column-gap: 40px; }
+  .vp5 .f04__how-t { font-size: 36px; }
+}
+@media (max-width: 767px) {
+  .vp5 .f04__how { margin-top: 20px; padding: 40px 24px 36px; }
+  .vp5 .f04__how-head h3 { font-size: 44px; }
+  .vp5 .f04__how-zig { width: 150px; }
+  .vp5 .f04__how-list { grid-template-columns: 1fr; margin-top: 30px; }
+  .vp5 .f04__how-item { grid-template-columns: 44px 1fr; column-gap: 12px; padding: 26px 0; }
+  .vp5 .f04__how-n { font-size: 28px; }
+  .vp5 .f04__how-t { font-size: 32px; }
+  .vp5 .f04__how-item .vp5-p { font-size: 17px; }
+  .vp5 .f04__how-ast { width: 42px; top: -20px; right: 24px; }
 }
 </style>
 <div class="vp5">
@@ -630,9 +660,13 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
       </article>
     </div>
 
-    <div class="f04__how">
+    <div class="vp5-card vp5-card--negro f04__how">
+      <img class="vp5-hand f04__how-ast" src="https://velezreyesmas.com/wp-content/uploads/2024/05/pvr_hand_sign_amarelo-07-e1695225051536.png" alt="" aria-hidden="true">
       <div class="f04__how-head">
-        <h3 class="vp5-sub vp5-handtitle f04__howt">Cómo trabajamos</h3>
+        <div>
+          <h3 class="vp5-handtitle">Cómo trabajamos</h3>
+          <img class="f04__how-zig" src="https://velezreyesmas.com/wp-content/uploads/2022/04/pvr_hand_sign_amarelo_04.png" alt="" aria-hidden="true" width="723" height="60">
+        </div>
       </div>
       <ol class="f04__how-list">
         <li class="f04__how-item"><span class="f04__how-n" aria-hidden="true">01</span><p class="f04__how-t">Crear y luego escalar.</p><p class="vp5-p">Construimos lo que aún no existe y luego llevamos lo que funciona a nuevos países, hasta que gobiernos y mercados lo adoptan.</p></li>
@@ -640,6 +674,10 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
         <li class="f04__how-item"><span class="f04__how-n" aria-hidden="true">03</span><p class="f04__how-t">La evidencia en el centro.</p><p class="vp5-p">Medimos lo que cambia y ayudamos a nuestros aliados a aprender de ello.</p></li>
         <li class="f04__how-item"><span class="f04__how-n" aria-hidden="true">04</span><p class="f04__how-t">Donde marcamos la diferencia.</p><p class="vp5-p">Financiamos no solo lo que funciona, sino donde nuestro apoyo realmente puede cambiar el resultado.</p></li>
       </ol>
+      <div class="f04__dna">
+        <p class="vp5-big">Todo esto nace de nuestro ADN.</p>
+        <a class="vp5-btn vp5-btn--crema" href="/#adn">Conoce nuestro ADN <span class="vp5-btn__arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
 
   </div>
@@ -685,7 +723,7 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
 
     <div class="vp5-row f05__head">
       <div class="vp5-col f05__head-l">
-        <h2 id="f05-title" class="vp5-h3xl">Tres agujas para mover a 2031</h2>
+        <h2 id="f05-title" class="vp5-h3xl">Tres agujas para mover entre 2027 y 2031</h2>
         <img class="vp5-hand-line f05__trazo" src="https://velezreyesmas.com/wp-content/uploads/2026/10/Asset-4-scaled.png" alt="" aria-hidden="true" width="2560" height="92">
       </div>
       <div class="vp5-col f05__head-r">
@@ -696,9 +734,9 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
     <div class="f05__grid">
       <article class="f05__col" aria-labelledby="f05-n1">
         <p class="vp5-eyebrow f05__label">Aguja 1</p>
-        <h3 id="f05-n1" class="vp5-display f05__title">Lo que aprenden niñas, niños y jóvenes, y hasta dónde los lleva</h3>
+        <h3 id="f05-n1" class="vp5-display f05__title">Qué aprenden niñas, niños y jóvenes, y hasta dónde los lleva</h3>
         <p class="f05__big vp5-ring" aria-hidden="true"><img class="vp5-draw" src="https://velezreyesmas.com/wp-content/uploads/2025/06/green-circle.png" alt=""><span>5M</span></p>
-        <p class="f05__txt"><strong>5 millones</strong> de estudiantes aprendiendo más de forma medible, y <strong>25&#8239;000</strong> jóvenes ganando más gracias a la educación superior y a carreras en tecnología.</p>
+        <p class="f05__txt"><strong>5 millones</strong> de estudiantes aprendiendo más de forma medible, y <strong>25&#8239;000</strong> jóvenes con mayores ingresos gracias a la educación superior y a carreras en tecnología.</p>
       </article>
       <article class="f05__col" aria-labelledby="f05-n2">
         <p class="vp5-eyebrow f05__label">Aguja 2</p>
@@ -805,7 +843,7 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
             <li><span class="f06__n" aria-hidden="true">01</span><span>un resultado de aprendizaje claro que se propone mejorar;</span></li>
             <li><span class="f06__n" aria-hidden="true">02</span><span>un camino creíble para ser adoptada por sistemas públicos o mercados;</span></li>
             <li><span class="f06__n" aria-hidden="true">03</span><span>más aprendizaje por dólar que las alternativas conocidas;</span></li>
-            <li><span class="f06__n" aria-hidden="true">04</span><span>evidencia lo bastante sólida para que alguien más la pague cuando nosotros dejemos de hacerlo.</span></li>
+            <li><span class="f06__n" aria-hidden="true">04</span><span>evidencia lo suficientemente sólida para que alguien más la pague cuando nosotros dejemos de hacerlo.</span></li>
           </ol>
         </div>
 
@@ -816,13 +854,13 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
           </div>
           <div class="vp5-card vp5-card--crema-2">
             <p class="vp5-eyebrow">Más allá de cada proyecto</p>
-            <p class="vp5-p">También trabajamos en lo que permite que las buenas ideas perduren: una visión clara sobre qué necesitan aprender los jóvenes en la era de la IA, los sistemas que ayudan a las escuelas a adoptar y mantener aquello que funciona (compras públicas, datos interoperables, estándares de aprendizaje, conectividad) y el talento tech como una ruta para que los jóvenes salgan de la pobreza.</p>
+            <p class="vp5-p">También trabajamos en lo que permite que las buenas ideas perduren: una visión clara sobre qué necesitan aprender los jóvenes en la era de la IA, los sistemas que ayudan a las escuelas a adoptar y mantener aquello que funciona (compras públicas, datos interoperables, estándares de aprendizaje, conectividad) y el talento técnico como una ruta para que los jóvenes salgan de la pobreza.</p>
           </div>
         </div>
 
         <div class="vp5-card vp5-card--negro f06__needle">
           <p class="vp5-eyebrow t-verde">La aguja que buscamos mover</p>
-          <p class="vp5-sub">Que <span class="t-verde">5 millones</span> de estudiantes aprendan más de forma medible y que <span class="t-verde">25&#8239;000</span> jóvenes ganen más, entre 2027 y 2031.</p>
+          <p class="vp5-sub">Que <span class="t-verde">5 millones</span> de estudiantes aprendan más de forma medible y que <span class="t-verde">25&#8239;000</span> jóvenes tengan mayores ingresos, entre 2027 y 2031.</p>
         </div>
       </div>
 
@@ -833,7 +871,6 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
 
 <!-- ===== 07-public · Public Leadership and Innovation ===== -->
 <style>
-.vp5 .f07 { border-top: 1.5px dotted rgba(0,0,0,.35); }
 .vp5 .f07 > .vp5-wrap > .vp5-row { align-items: flex-start; }
 .vp5 .f07__side { flex: 0 0 40%; gap: 24px; position: sticky; top: calc(var(--vp5-nav-h) + 30px); order: 2; }
 .vp5 .f07__main { flex: 1; gap: 24px; order: 1; }
@@ -925,7 +962,7 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
         <div class="vp5-card vp5-card--crema-2 f07__dplus">
           <h3 class="f07__dplus-mark"><img src="https://velezreyesmas.com/wp-content/uploads/2026/12/dmas.png" alt="Democracia+" width="1844" height="208"></h3>
           <div class="f07__dplus-body">
-            <p class="vp5-p">Una red no partidista de organizaciones de toda América Latina que <strong>atrae, selecciona, forma y acompaña a líderes políticos</strong> antes, durante y después de las elecciones, en todo el espectro ideológico.</p>
+            <p class="vp5-p">Una red multipartidaria en América Latina que <strong>atrae, selecciona, forma y acompaña a líderes políticos</strong> antes, durante y después de las elecciones, en todo el espectro ideológico.</p>
             <a class="vp5-btn vp5-btn--negro" href="https://democraciamas.com/" target="_blank" rel="noopener">Conoce más <span class="vp5-btn__arrow" aria-hidden="true">↗</span><span class="vp5-sr"> sobre Democracia+ (abre en una pestaña nueva)</span></a>
           </div>
         </div>
@@ -979,7 +1016,7 @@ body:has(.vp5) .site-main, body:has(.vp5) .page-content { max-width: none !impor
     <div class="f08__txt">
       <span class="f08__mark" aria-hidden="true">“</span>
       <blockquote class="f08__quote">
-        <p>Somos increíblemente afortunados. Nuestras familias siempre nos dieron oportunidades que muchos otros nunca han tenido. De ellas heredamos un profundo sentido de responsabilidad social, basado en la convicción de que <span class="vp5-hl">el sentido de la vida está en contribuir a mejorar la calidad de vida de los demás.</span> Ese es el espíritu que ha guiado nuestro camino.</p>
+        <p>Somos muy afortunados. Nuestras familias siempre nos brindaron oportunidades que otros nunca tuvieron. Heredamos de nuestras familias una profunda conciencia social, donde <span class="vp5-hl">el significado de la vida proviene de contribuir a mejorar la calidad de vida de otros.</span> Este es el espíritu que ha guiado nuestra jornada.</p>
       </blockquote>
       <figcaption class="f08__by">
         <img class="f08__zig" src="https://velezreyesmas.com/wp-content/uploads/2022/04/pvr_hand_sign_amarelo_04.png" alt="" aria-hidden="true" width="723" height="60">
