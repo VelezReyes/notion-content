@@ -238,6 +238,18 @@ body {
 .story-stat-l { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dk); margin-bottom: 5px; }
 .story-stat-ctx { font-size: 11px; color: var(--text-mt); line-height: 1.45; }
 
+/* ─── MEDIA CREDIT ───────────────────────────────────── */
+.media-credit { font-size: 11px; color: var(--text-mt); margin: -1.1rem 0 1.5rem; }
+.media-credit a { color: inherit; text-decoration: underline; }
+
+/* ─── PROGRESS BAR ───────────────────────────────────── */
+.story-progress { margin-top: 1rem; }
+.story-progress-label { font-size: 11px; color: var(--text-mt); margin-bottom: 6px; }
+.story-progress-label strong { font-weight: 700; }
+.story-progress-track { height: 10px; background: #E5E5DC; border-radius: 6px; overflow: hidden; }
+.story-progress-fill { height: 100%; border-radius: 6px; }
+.story-summary a { color: inherit; text-decoration: underline; }
+
 /* ─── INVESTMENT TAG ─────────────────────────────────── */
 .investment-tag {
   display: inline-flex; align-items: center; gap: 6px;
@@ -468,6 +480,14 @@ const DATA = {
       name:     "TBD",   /* ← update with creative name */
       audience: "David & Mariel",
       ceoNote:  null
+    },
+    {
+      num:      "06",
+      month:    "November – December",
+      year:     2026,
+      name:     "TBD",   /* ← update with creative name */
+      audience: "David & Mariel",
+      ceoNote:  null
     }
   ],
 
@@ -690,6 +710,44 @@ const DATA = {
             { n: "94.9–100%",l: "Graduates preferring democracy",            ctx: "Higher than non-graduates in democratic pluralism and dialogue",   c: "#A62BFF" }
           ],
           onepager: "https://docs.google.com/document/d/1qLze_ki_aFyt4cuvfwu81grj5v9XYYkvzrEgwNY5sPM/edit?tab=t.0"
+        },
+        /* ── Edition 06 ── */
+        {
+          edition:   "06",
+          title:     "Peru’s Digital ID: A trusted way to prove who you are, built once by the state and open to every public and private service",
+          pill:      "Digital ID",
+          tag:       "Success Stories",
+          img:       "https://raw.githubusercontent.com/VelezReyes/notion-content/main/verhuellas/media/nov-dec/DNI.mp4",
+          mediaType: "video",
+          imgRatio:  "landscape",
+          mediaCredit: `Video: Agencia de Noticias Andina · <a href="https://www.youtube.com/watch?v=qQmHiQmnFVU" target="_blank" rel="noopener">Source: watch the original on YouTube</a>`,
+          summary: `<p>On November 18, Peru’s civil registry (RENIEC) <a href="https://www.gob.pe/institucion/reniec/noticias/1475174-peruanos-ya-pueden-llevar-su-dni-en-el-celular-reniec-presenta-version-digital-gratuita" target="_blank" rel="noopener">launched the DNI Digital</a>, a free digital version of the national ID card that ver+ helped develop. Our grant was catalytic because it covered a risk the government would not take on its own. In an election year, no administration wants to fund infrastructure its successor might launch, so we ensured the project would make it through the electoral period and the change of government. At the launch, RENIEC publicly thanked ver+ and Co-Develop.</p><p>ver+ and Co-Develop co-funded the technology behind Peru’s Digital ID. The Centre for Digital Public Infrastructure (CDPI) led the work. It was founded in 2023 by the team that built India’s digital public infrastructure (DPI), and it works in Peru to promote DPI more broadly. Within that work, the Uruguayan company IUGO built the technical solution.</p><p><strong>Institutional backing</strong><br>Key institutions also backed the ID: the Ministry of Development and Social Inclusion (MIDIS) and its agency that determines eligibility for social programs, the Ministry of the Interior and the National Police.</p><p><strong>Early adoption</strong><br>RENIEC issued 133,000 credentials in the first month, nearly 40% of its six-month target of 340,000.</p><p><strong>The next challenge</strong><br>Proving who you are is the first step in almost every public service, and in Peru it is still slow, costly and paper-based. The DNI Digital turns it into a quick check on a phone. That lets agencies launch digital services faster and reach the people who wait longest. MIDIS, for example, is exploring the ID to verify eligibility for social programs. What remains is adoption. Until enough public and private services accept the DNI Digital, few people will download it. And until many people have it, few services will bother to accept it. Breaking that cycle is what will drive adoption and turn a credential into real access to essential services.</p>`,
+          stats: [
+            { n: "133,000", l: "Credentials issued in the first month", ctx: "DNI Digital, RENIEC",              c: "#A62BFF" },
+            { n: "~40%",    l: "Of the six-month target",                ctx: "Target: 340,000 credentials",     c: "#A62BFF" },
+            { n: "$250K",   l: "Grant amount (USD)",                     ctx: "Co-funded with Co-Develop",       c: "#A62BFF" },
+            { n: "Nov 18",  l: "Launch of DNI Digital",                  ctx: "Free, on the phone",              c: "#A62BFF" }
+          ],
+          progress: { label: "Progress toward the six-month target:", text: "133,000 of 340,000 credentials (≈39%)", value: 133000, total: 340000, c: "#A62BFF" },
+          investment: "USD 250,000 grant"
+        },
+        {
+          edition:   "06",
+          title:     "Potencia Argentina+: Attracting and Selecting Politically Experienced Profiles",
+          pill:      "Potencia Argentina+",
+          subpill:   "Democracia+",
+          tag:       "Learning Agenda",
+          img:       "https://raw.githubusercontent.com/VelezReyes/notion-content/main/verhuellas/media/nov-dec/POTENCIA-ARG.mp4",
+          mediaType: "video",
+          imgRatio:  "landscape",
+          summary: `<p>The assessment of Potencia Argentina+ draws on 2025 application data, electoral records, and legislative information. Selected participants had more established political trajectories than non-selected applicants: 76.8% reported advanced political or social participation experience, compared with 30.5% of non-selected applicants; 59.2% had worked as public officials, compared with 28.3%; and 40.0% had previously held elected office, compared with 15.5%. Both groups reported similar levels of support for diversity, inclusion, and gender equality (87.7 vs. 88.3 out of 100).</p><p>Electoral records identified 530 candidacies associated with applicants, of which 52 resulted in election to public office, including 12 associated with selected participants. Applicants belonged to lists with slightly higher average vote shares than non-applicants in national (11.4% vs. 9.5%) and provincial legislative elections (9.6% vs. 9.1%), but neither difference was statistically significant. Legislative evidence remains limited, Overall, Potencia Argentina+ attracts and selects politically experienced profiles, but the available evidence does not yet establish the program’s contribution to electoral competitiveness or legislative performance.</p>`,
+          stats: [
+            { n: "76.8%", l: "Selected participants with advanced political or social participation experience", ctx: "vs. 30.5% of non-selected applicants", c: "#A62BFF" },
+            { n: "59.2%", l: "Selected participants who had worked as public officials",                           ctx: "vs. 28.3% of non-selected applicants", c: "#A62BFF" },
+            { n: "40.0%", l: "Selected participants who had previously held elected office",                       ctx: "vs. 15.5% of non-selected applicants", c: "#A62BFF" },
+            { n: "530",   l: "Candidacies associated with applicants",                                             ctx: "52 elected · 12 associated with selected participants", c: "#A62BFF" }
+          ],
+          onepager: "https://docs.google.com/document/d/12N6x3oCH3RKLXueJQbp4R-j30KMRZxPo0apXEaZqHmE/edit?tab=t.0"
         }
       ]
     },
@@ -1103,6 +1161,17 @@ function buildStoryHTML(t, s, i) {
         </div>`).join('')}</div>`
     : '';
 
+  /* Media credit (optional) */
+  const creditHTML = s.mediaCredit ? `<div class="media-credit">${s.mediaCredit}</div>` : '';
+
+  /* Progress bar (optional) */
+  const progressHTML = s.progress
+    ? `<div class="story-progress">
+        <div class="story-progress-label"><strong>${s.progress.label}</strong> ${s.progress.text}</div>
+        <div class="story-progress-track"><div class="story-progress-fill" style="width:${Math.round(s.progress.value / s.progress.total * 100)}%;background:${s.progress.c}"></div></div>
+      </div>`
+    : '';
+
   /* Investment */
   const investHTML = s.investment
     ? `<div class="investment-tag">${s.investment}</div>`
@@ -1127,10 +1196,10 @@ function buildStoryHTML(t, s, i) {
   const isPortrait = s.imgRatio === 'portrait' && hasMedia && s.mediaType !== 'gallery' && s.mediaType !== 'mixedgallery';
   const bodyContent = isPortrait
     ? `<div class="story-portrait-layout">
-        <div class="story-portrait-media">${mediaHTML}</div>
-        <div class="story-portrait-content">${summaryHTML}${statsHTML}${investHTML}${onepagerHTML}</div>
+        <div class="story-portrait-media">${mediaHTML}${creditHTML}</div>
+        <div class="story-portrait-content">${summaryHTML}${statsHTML}${progressHTML}${investHTML}${onepagerHTML}</div>
       </div>`
-    : `${mediaHTML}${summaryHTML}${statsHTML}${investHTML}${onepagerHTML}`;
+    : `${mediaHTML}${creditHTML}${summaryHTML}${statsHTML}${progressHTML}${investHTML}${onepagerHTML}`;
 
   return `
     <div class="story-item" id="si-${t.id}-${i}" data-edition="${s.edition}">
