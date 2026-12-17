@@ -67,6 +67,16 @@ body {
   padding: 5px 12px; border-radius: 20px; transition: all 0.15s;
 }
 .nav-section-link:hover { color: #fff; border-color: #A7B2AA; }
+.charity-notice {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  background: #000; border-left: 4px solid #A7B2AA; border-radius: 12px;
+  padding: 1rem 1.5rem; margin-bottom: 1.75rem; text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.charity-notice:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.charity-notice-text { font-size: 14px; font-weight: 600; color: #fff; }
+.charity-notice-text span { color: #F3FF00; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; margin-right: 0.6rem; }
+.charity-notice-cta { font-size: 12px; font-weight: 700; color: #A7B2AA; letter-spacing: 0.04em; }
 
 /* ─── HERO ───────────────────────────────────────────── */
 .hero {
@@ -969,6 +979,12 @@ const DATA = {
 
 <!-- PAGE BODY ───────────────────────────────────────── -->
 <div class="page-body">
+
+  <!-- Charity notice (links to the login-protected Charity report) -->
+  <a href="huellas-charity.html" class="charity-notice">
+    <div class="charity-notice-text"><span>New</span>Charity case · Edition 06</div>
+    <div class="charity-notice-cta">View here (login required) →</div>
+  </a>
 
   <!-- CEO Note (only when filtering to an edition that has one) -->
   <div id="ceo-note-container"></div>
